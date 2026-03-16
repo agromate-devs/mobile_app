@@ -49,7 +49,10 @@ class RegisterViewModel extends GetxController {
     );
 
     if (token == "") {
-      showDialog("Register failed", "Failed to Register. Please try again.");
+      showMessageDialog(
+        "Register failed",
+        "Failed to Register. Please try again.",
+      );
       return;
     }
 

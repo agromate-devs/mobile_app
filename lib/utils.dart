@@ -38,7 +38,7 @@ String? checkValidPassword(String? password) {
   return null;
 }
 
-void showDialog(String title, String message) {
+void showMessageDialog(String title, String message) {
   Get.defaultDialog(
     title: title,
     middleText: message,
@@ -57,6 +57,15 @@ Future<bool> checkLogin(SharedPreferencesAsync prefs) async {
     Get.to(() => LoginView());
     return false;
   }
+
+  int unixTimestampMs = DateTime.now().millisecondsSinceEpoch;
+  final payload = parseJwt(token);
+  if (payload["exp"] * 1000 < unixTimestampMs) {
+    await prefs.remove("authToken");
+    Get.to(() => LoginView());
+    return false;
+  }
+
   return true;
 }
 

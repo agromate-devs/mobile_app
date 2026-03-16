@@ -20,10 +20,13 @@ class LoginProvider extends GetConnect {
     );
 
     if (!response.isOk || response.bodyString == null) {
+      print(
+        "Error during login: ${response.statusCode} - ${response.statusText}",
+      );
       return "";
     }
 
-    return response.bodyString!;
+    return response.body["message"] ?? "";
   }
 }
 
@@ -44,7 +47,7 @@ class LoginViewModel extends GetxController {
       loginModel.password,
     );
     if (token == "") {
-      showDialog(
+      showMessageDialog(
         "Login failed",
         "Failed to login with provided credentials. Please try again.",
       );

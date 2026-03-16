@@ -1,5 +1,4 @@
-import 'package:agromate_mobile_app/utils.dart'
-    show isValidString, checkValidPassword;
+import 'package:agromate_mobile_app/utils.dart';
 import 'package:agromate_mobile_app/views/Register/registerViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

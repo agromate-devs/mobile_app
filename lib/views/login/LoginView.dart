@@ -55,12 +55,8 @@ class LoginView extends StatelessWidget {
                 },
                 child: Text('Register'),
               ),
-              TextButton(
-                onPressed: () {
-                  // Logica per password dimenticata
-                },
-                child: Text('Forgot password?'),
-              ),
+              // TODO: Implement forgot password functionality
+              //   TextButton(onPressed: () {}, child: Text('Forgot password?')),
             ],
           ),
         ),

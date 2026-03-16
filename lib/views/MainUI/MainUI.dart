@@ -30,11 +30,16 @@ class MainUI extends StatelessWidget {
           ),
           bottomNavigationBar: Obx(
             () => BottomNavigationBar(
+              type: BottomNavigationBarType.fixed,
               items: const <BottomNavigationBarItem>[
                 BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
                 BottomNavigationBarItem(
                   icon: Icon(Icons.search),
                   label: 'Search',
+                ),
+                BottomNavigationBarItem(
+                  icon: Icon(Icons.favorite),
+                  label: 'Favorite',
                 ),
                 BottomNavigationBarItem(
                   icon: Icon(Icons.person),
