@@ -56,7 +56,7 @@ class SearchPageView extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.add),
+                    Icon(Icons.add, color: Colors.white),
                     Text("Add a new plant to this section"),
                   ],
                 ),

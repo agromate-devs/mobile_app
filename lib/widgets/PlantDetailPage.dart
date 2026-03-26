@@ -1,3 +1,4 @@
+import 'package:agromate_mobile_app/views/PairingView/PairingView.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart';
@@ -81,7 +82,7 @@ class PlantDetailPage extends StatelessWidget {
               children: [
                 Container(
                   width: double.infinity,
-                  height: 400,
+                  height: 290,
                   decoration: BoxDecoration(
                     image: DecorationImage(
                       image: NetworkImage("$apiUrl/plants/${plant.image}"),
@@ -90,8 +91,8 @@ class PlantDetailPage extends StatelessWidget {
                   ),
                 ),
                 Positioned(
-                  top: 40,
-                  left: 16,
+                  top: 30,
+                  left: 15,
                   child: GestureDetector(
                     onTap: () => Get.back(),
                     child: Container(
@@ -105,8 +106,8 @@ class PlantDetailPage extends StatelessWidget {
                   ),
                 ),
                 Positioned(
-                  bottom: 20,
-                  right: 20,
+                  bottom: 10,
+                  right: 10,
                   child: FloatingActionButton(
                     onPressed: () async {
                       await addToWishlist(plant.id);
@@ -197,35 +198,25 @@ class PlantDetailPage extends StatelessWidget {
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          child: const Text(
-                            'Buy sems',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                            ),
-                          ),
+                          child: const Text('Buy sems'),
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Get.to(
+                              () => PairingView(plantID: plant.id.toString()),
+                            );
+                          },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2ECC71),
+                            //             backgroundColor: const Color(0xFF2ECC71),
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          child: const Text(
-                            'Plant',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                            ),
-                          ),
+                          child: const Text('Plant'),
                         ),
                       ),
                     ],
@@ -267,7 +258,7 @@ class PlantDetailPage extends StatelessWidget {
         const SizedBox(height: 12),
         _buildCharacteristicCard(
           icon: Icons.light_mode,
-          label: 'Tipo di luce',
+          label: 'Light color',
           value: characteristics.lightColor,
         ),
       ],

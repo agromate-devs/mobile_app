@@ -47,6 +47,19 @@ void showMessageDialog(String title, String message) {
   );
 }
 
+void showMessageDialogCallback(
+  String title,
+  String message,
+  Function() callback,
+) {
+  Get.defaultDialog(
+    title: title,
+    middleText: message,
+    textConfirm: "OK",
+    onConfirm: callback,
+  );
+}
+
 Future<String?> getToken(SharedPreferencesAsync prefs) async {
   return prefs.getString("authToken");
 }
@@ -89,6 +102,11 @@ Map<String, dynamic> parseJwt(String token) {
   }
 
   return payloadMap;
+}
+
+String getUsername(String token) {
+  final payload = parseJwt(token);
+  return payload["username"];
 }
 
 String _decodeBase64(String str) {

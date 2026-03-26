@@ -46,22 +46,8 @@ class ProfilePageView extends StatelessWidget {
                         onPressed: () async {
                           await profilePageViewModel.logout();
                         },
-                        style: ButtonStyle(
-                          foregroundColor: MaterialStateProperty.all<Color>(
-                            Colors.red,
-                          ),
-                          overlayColor: WidgetStateProperty.resolveWith<Color?>(
-                            (Set<WidgetState> states) {
-                              if (states.contains(WidgetState.hovered)) {
-                                return Colors.red.withValues(alpha: 0.04);
-                              }
-                              if (states.contains(WidgetState.focused) ||
-                                  states.contains(WidgetState.pressed)) {
-                                return Colors.red.withValues(alpha: 0.12);
-                              }
-                              return null; // Defer to the widget's default.
-                            },
-                          ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.red,
                         ),
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,

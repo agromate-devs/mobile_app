@@ -14,9 +14,23 @@ void main() async {
     GetMaterialApp(
       home: MainApp(),
       theme: ThemeData(
+        primaryColor: Color(0xFF5CBB9A),
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.green,
           brightness: Brightness.light,
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Color(0xFF2ECC71),
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            foregroundColor: Colors.white,
+            // Colore del testo
+            textStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            elevation: 0,
+          ),
         ),
       ),
     ),
