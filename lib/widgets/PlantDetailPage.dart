@@ -91,7 +91,7 @@ class PlantDetailPage extends StatelessWidget {
                   ),
                 ),
                 Positioned(
-                  top: 30,
+                  top: 15,
                   left: 15,
                   child: GestureDetector(
                     onTap: () => Get.back(),
@@ -205,9 +205,7 @@ class PlantDetailPage extends StatelessWidget {
                       Expanded(
                         child: ElevatedButton(
                           onPressed: () {
-                            Get.to(
-                              () => PairingView(plantID: plant.id.toString()),
-                            );
+                            Get.to(() => PairingView(plant: plant));
                           },
                           style: ElevatedButton.styleFrom(
                             //             backgroundColor: const Color(0xFF2ECC71),
@@ -245,6 +243,7 @@ class PlantDetailPage extends StatelessWidget {
         const SizedBox(height: 16),
         _buildCharacteristicCard(
           icon: Icons.thermostat,
+          iconColor: Colors.orange,
           label: 'Temperature',
           value:
               '${characteristics.temperatureMin}°C - ${characteristics.temperatureMax}°C',
@@ -252,14 +251,18 @@ class PlantDetailPage extends StatelessWidget {
         const SizedBox(height: 12),
         _buildCharacteristicCard(
           icon: Icons.opacity,
+          iconColor: Colors.blue,
           label: 'Humidity',
           value: '${characteristics.humidity}%',
         ),
         const SizedBox(height: 12),
         _buildCharacteristicCard(
           icon: Icons.light_mode,
+          iconColor: characteristics.getLightColor(),
           label: 'Light color',
-          value: characteristics.lightColor,
+          value:
+              characteristics.lightColor?.name.toLowerCase().capitalizeFirst ??
+              'White',
         ),
       ],
     );
@@ -267,6 +270,7 @@ class PlantDetailPage extends StatelessWidget {
 
   Widget _buildCharacteristicCard({
     required IconData icon,
+    Color iconColor = Colors.green,
     required String label,
     required String value,
   }) {
@@ -278,7 +282,7 @@ class PlantDetailPage extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(icon, color: plant.plantColor, size: 28),
+          Icon(icon, color: iconColor, size: 28),
           const SizedBox(width: 16),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,

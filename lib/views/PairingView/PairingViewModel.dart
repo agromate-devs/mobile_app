@@ -11,46 +11,17 @@ import 'package:get/get.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'package:agromate_mobile_app/models/Plant.dart';
+import 'package:agromate_mobile_app/views/PlantCareSettingsView/PlantCareSettingsView.dart';
 import 'PairingModel.dart';
-
-class PairingProvider extends GetConnect {
-  Future<String> registerAgrosmart(
-    String username,
-    String uuid,
-    String plantID,
-    SharedPreferencesAsync prefs,
-  ) async {
-    final apiUrl = dotenv.env['API_URL'];
-    final jwtToken = await getToken(prefs);
-    if (apiUrl == null) {
-      throw Exception("API_URL is not defined in .env file");
-    }
-
-    final response = await get(
-      '$apiUrl/agrosmart',
-      query: {'username': username, 'uuid': uuid, plantID: plantID},
-      headers: {"Authorization": "Bearer $jwtToken"},
-    );
-
-    if (!response.isOk || response.bodyString == null) {
-      print(
-        "Error during login: ${response.statusCode} - ${response.statusText}",
-      );
-      return "";
-    }
-
-    return response.body["message"] ?? "";
-  }
-}
 
 class PairingViewModel {
   final provisioner = Provisioner.espTouchV2();
   final pairingModel = PairingModel();
-  final pairingProvider = PairingProvider();
   final prefs = Get.find<SharedPreferencesAsync>();
-  final String plantID;
+  final Plant plant;
 
-  PairingViewModel({required this.plantID});
+  PairingViewModel({required this.plant});
 
   void _requestLocationEnabled() {
     showMessageDialogCallback(
@@ -68,12 +39,25 @@ class PairingViewModel {
   }
 
   Future<void> startPairingUI() async {
+    print("Starting pairing UI");
+    if (GetPlatform.isWeb && !kDebugMode) {
+      showMessageDialog(
+        "Web not supported",
+        "Web version does not support pairing Agrosmart devices.",
+      );
+      return;
+    } else if (GetPlatform.isWeb) {
+      Get.offAll(() => PlantCareSettingsView(plant: plant, uuid: "test-uuid"));
+      return;
+    }
+
     if (await Permission.location.request().isGranted) {
       var serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
         _requestLocationEnabled();
         return;
       }
+
       final info = NetworkInfo();
       final wifiName = await info.getWifiName();
       print("WiFi Name: $wifiName");
@@ -150,10 +134,7 @@ class PairingViewModel {
         "Agrosmart successfully paired!",
         () async {
           Get.back();
-          final token = await getToken(prefs);
-          final username = getUsername(token!);
-          pairingProvider.registerAgrosmart(username, uuid, plantID, prefs);
-          // TODO: Go to plant detail UI with the new device
+          Get.offAll(() => PlantCareSettingsView(plant: plant, uuid: uuid));
         },
       );
     });

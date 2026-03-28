@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+enum LightColor { WHITE, RED, GREEN, BLUE, YELLOW, ORANGE, PURPLE, MAGENTA }
+
 class Plant {
   int id;
   String image;
@@ -8,14 +10,14 @@ class Plant {
   String name;
   double temperatureMin;
   double temperatureMax;
-  double humidity;
-  String lightColor;
+  int humidity;
+  LightColor? lightColor;
   Color plantColor;
-  double? lightIntensity;
+  int? lightIntensity;
   int? lightDuration;
   int? wateringFrequency;
   bool? wateringIfDry;
-  double? drynessThreshold;
+  int? drynessThreshold;
   bool? wateringAtLight;
   int? wateringDuration;
   int difficultyLevel;
@@ -64,14 +66,18 @@ class Plant {
         name: json['name'],
         temperatureMin: (json['temperatureMin'] as int).toDouble(),
         temperatureMax: (json['temperatureMax'] as int).toDouble(),
-        humidity: (json['humidity'] as int).toDouble(),
-        lightColor: json['lightColor'],
+        humidity: (json['humidity'] as int),
+        lightColor: json['lightColor'] != null
+            ? LightColor.values.byName(
+                json['lightColor'].toString().toUpperCase(),
+              )
+            : LightColor.WHITE,
         plantColor: plantColor,
-        lightIntensity: (json['lightIntensity'] as num?)?.toDouble(),
+        lightIntensity: (json['lightIntensity'] as int?),
         lightDuration: json['lightDuration'],
         wateringFrequency: json['wateringFrequency'],
         wateringIfDry: json['wateringIfDry'],
-        drynessThreshold: (json['drynessThreshold'] as num?)?.toDouble(),
+        drynessThreshold: (json['drynessThreshold'] as int?),
         wateringAtLight: json['wateringAtLight'],
         // wateringDuration: json['wateringDuration'],
         difficultyLevel: json['difficultyLevel'] != null
@@ -80,6 +86,28 @@ class Plant {
       );
     } catch (e) {
       throw Exception('Error during JSON parsing: $e');
+    }
+  }
+
+  Color getLightColor() {
+    switch (lightColor) {
+      case LightColor.RED:
+        return Colors.red;
+      case LightColor.GREEN:
+        return Colors.green;
+      case LightColor.BLUE:
+        return Colors.blue;
+      case LightColor.YELLOW:
+        return Colors.yellow;
+      case LightColor.ORANGE:
+        return Colors.orange;
+      case LightColor.PURPLE:
+        return Colors.purple;
+      case LightColor.MAGENTA:
+        return Colors.pink;
+      case LightColor.WHITE:
+      default:
+        return Colors.white;
     }
   }
 }

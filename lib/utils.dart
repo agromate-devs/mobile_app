@@ -104,11 +104,6 @@ Map<String, dynamic> parseJwt(String token) {
   return payloadMap;
 }
 
-String getUsername(String token) {
-  final payload = parseJwt(token);
-  return payload["username"];
-}
-
 String _decodeBase64(String str) {
   String output = str.replaceAll('-', '+').replaceAll('_', '/');
 
@@ -126,4 +121,9 @@ String _decodeBase64(String str) {
   }
 
   return utf8.decode(base64Url.decode(output));
+}
+
+String getUsername(String token) {
+  final payload = parseJwt(token);
+  return payload["username"];
 }

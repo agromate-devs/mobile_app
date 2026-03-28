@@ -29,7 +29,7 @@ void main() async {
             foregroundColor: Colors.white,
             // Colore del testo
             textStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-            elevation: 0,
+            elevation: 2,
           ),
         ),
       ),

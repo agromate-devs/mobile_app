@@ -1,14 +1,15 @@
+import 'package:agromate_mobile_app/models/Plant.dart';
 import 'package:agromate_mobile_app/views/PairingView/PairingViewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class PairingView extends StatelessWidget {
   static const verticalSpacing = 20.0;
-  final String plantID;
+  final Plant plant;
   final PairingViewModel pairingViewModel;
 
-  PairingView({super.key, required this.plantID})
-    : pairingViewModel = PairingViewModel(plantID: plantID);
+  PairingView({super.key, required this.plant})
+    : pairingViewModel = PairingViewModel(plant: plant);
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +54,7 @@ class PairingView extends StatelessWidget {
                     width: double.infinity,
                     height: 48,
                     child: ElevatedButton(
-                      onPressed: pairingViewModel.startPairingUI,
+                      onPressed: () => pairingViewModel.startPairingUI(),
                       child: const Text('Start the pairing'),
                     ),
                   ),
