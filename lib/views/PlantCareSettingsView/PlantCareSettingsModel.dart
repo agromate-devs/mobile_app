@@ -10,7 +10,8 @@ class PlantDetails {
   final int lightDuration;
   final String lightColor;
   final bool isTimeBasedIrrigationEnabled;
-  final int irrigationDuration;
+  final int? irrigationFrequency; // Hours between irrigations
+  final int? irrigationDuration; // Minutes per irrigation
   final bool enableDaytimeIrrigation;
 
   PlantDetails({
@@ -22,6 +23,7 @@ class PlantDetails {
     required this.lightDuration,
     required this.lightColor,
     required this.isTimeBasedIrrigationEnabled,
+    required this.irrigationFrequency,
     required this.irrigationDuration,
     required this.enableDaytimeIrrigation,
   });
@@ -36,7 +38,8 @@ class PlantDetails {
       'lightDuration': lightDuration,
       'lightColor': lightColor,
       'isTimeBasedIrrigationEnabled': isTimeBasedIrrigationEnabled,
-      'irrigationDuration': irrigationDuration,
+      'wateringFrequency': irrigationFrequency,
+      'wateringDuration': irrigationDuration,
       'enableDaytimeIrrigation': enableDaytimeIrrigation,
     };
   }
@@ -47,12 +50,12 @@ class PlantCareSettingsModel {
   final RxInt targetHumidity = 70.obs;
   final RxInt lightIntensity = 8.obs;
   final Rx<RangeValues> temperatureRange = const RangeValues(18, 26).obs;
-  final RxInt lightDuration, irrigationDuration;
+  final RxInt lightDuration = 8.obs;
+  final RxInt irrigationFrequency = 12.obs;
+  final RxInt irrigationDuration = 5.obs;
   final Rx<Color> lightColor = Colors.white.obs;
   final RxBool isTimeBasedIrrigationEnabled = false.obs;
   final RxBool enableDaytimeIrrigation = true.obs;
-
-  PlantCareSettingsModel() : lightDuration = 8.obs, irrigationDuration = 5.obs;
 
   void setSoilMoisture(int value) {
     soilMoistureThreshold.value = value;
@@ -84,6 +87,10 @@ class PlantCareSettingsModel {
 
   void setIrrigationDuration(int value) {
     irrigationDuration.value = value;
+  }
+
+  void setIrrigationFrequency(int value) {
+    irrigationFrequency.value = value;
   }
 
   void setEnableDaytimeIrrigation(bool value) {

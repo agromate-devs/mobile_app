@@ -16,7 +16,6 @@ class Plant {
   int? lightIntensity;
   int? lightDuration;
   int? wateringFrequency;
-  bool? wateringIfDry;
   int? drynessThreshold;
   bool? wateringAtLight;
   int? wateringDuration;
@@ -36,7 +35,6 @@ class Plant {
     this.lightIntensity,
     this.lightDuration,
     this.wateringFrequency,
-    this.wateringIfDry,
     this.drynessThreshold,
     this.wateringAtLight,
     this.wateringDuration = 10,
@@ -76,10 +74,9 @@ class Plant {
         lightIntensity: (json['lightIntensity'] as int?),
         lightDuration: json['lightDuration'],
         wateringFrequency: json['wateringFrequency'],
-        wateringIfDry: json['wateringIfDry'],
         drynessThreshold: (json['drynessThreshold'] as int?),
         wateringAtLight: json['wateringAtLight'],
-        // wateringDuration: json['wateringDuration'],
+        wateringDuration: json['wateringDuration'],
         difficultyLevel: json['difficultyLevel'] != null
             ? (json['difficultyLevel'] as int)
             : 0,

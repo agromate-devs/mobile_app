@@ -13,13 +13,13 @@ class PlantCareSettingsViewModel {
   final _username = ''.obs;
   final PlantCareProvider plantCareProvider = PlantCareProvider();
   final Plant plant;
-  final String uuid;
+  final String macAddress;
   final String espPassword;
   final SharedPreferencesAsync prefs = Get.find();
 
   PlantCareSettingsViewModel({
     required this.plant,
-    required this.uuid,
+    required this.macAddress,
     required this.espPassword,
   }) {
     fetchUsername();
@@ -39,10 +39,10 @@ class PlantCareSettingsViewModel {
   void setDefaultValues() {
     model.setTargetHumidity(plant.humidity.toInt());
     model.setSoilMoisture(
-      plant.drynessThreshold == null ? 50 : plant.drynessThreshold!,
+      plant.drynessThreshold == null ? 0 : plant.drynessThreshold!,
     );
     model.setLightIntensity(
-      plant.lightIntensity == null ? 8 : plant.lightIntensity!,
+      plant.lightIntensity == null ? 0 : plant.lightIntensity!,
     );
     model.setTemperatureRange(
       RangeValues(
@@ -51,12 +51,17 @@ class PlantCareSettingsViewModel {
       ),
     );
     model.setLightDuration(
-      plant.lightDuration == null ? 8 : plant.lightDuration!,
+      plant.lightDuration == null ? 0 : plant.lightDuration!,
     );
     model.setLightColor(plant.getLightColor());
-    model.setIsTimeBasedIrrigationEnabled(plant.wateringIfDry!);
+    model.setIsTimeBasedIrrigationEnabled(
+      plant.wateringFrequency != null && plant.wateringDuration != null,
+    );
+    model.setIrrigationFrequency(
+      plant.wateringFrequency == null ? 0 : plant.wateringFrequency!,
+    );
     model.setIrrigationDuration(
-      plant.wateringFrequency == null ? 10 : plant.wateringFrequency!,
+      plant.wateringDuration == null ? 0 : plant.wateringDuration!,
     );
     model.setEnableDaytimeIrrigation(plant.wateringAtLight!);
   }
@@ -85,6 +90,10 @@ class PlantCareSettingsViewModel {
     model.setLightColor(value);
   }
 
+  void toggleSoilThresholdIrrigation(bool value) {
+    model.setIsTimeBasedIrrigationEnabled(!value);
+  }
+
   void toggleTimeBasedIrrigation(bool value) {
     model.setIsTimeBasedIrrigationEnabled(value);
   }
@@ -93,11 +102,25 @@ class PlantCareSettingsViewModel {
     model.setIrrigationDuration(value.round());
   }
 
+  void setIrrigationFrequency(double value) {
+    model.setIrrigationFrequency(value.round());
+  }
+
   void toggleDaytimeIrrigation(bool value) {
     model.setEnableDaytimeIrrigation(value);
   }
 
   void applyChanges() {
+    if (model.targetHumidity.value == 0) {
+      showMessageDialogCallback(
+        "Invalid Settings",
+        "Target humidity cannot be zero. Please adjust the settings and try again.",
+        () {
+          Get.back(); // close dialog
+        },
+      );
+      return;
+    }
     final plantDetails = PlantDetails(
       soilMoisture: model.soilMoistureThreshold.value,
       targetHumidity: model.targetHumidity.value,
@@ -108,7 +131,12 @@ class PlantCareSettingsViewModel {
       lightColor:
           '#${model.lightColor.value.value.toRadixString(16).padLeft(8, '0').substring(2)}',
       isTimeBasedIrrigationEnabled: model.isTimeBasedIrrigationEnabled.value,
-      irrigationDuration: model.irrigationDuration.value,
+      irrigationFrequency: model.isTimeBasedIrrigationEnabled.value
+          ? model.irrigationFrequency.value
+          : null,
+      irrigationDuration: model.isTimeBasedIrrigationEnabled.value
+          ? model.irrigationDuration.value
+          : null,
       enableDaytimeIrrigation: model.enableDaytimeIrrigation.value,
     );
 
@@ -116,7 +144,7 @@ class PlantCareSettingsViewModel {
 
     plantCareProvider.registerAgrosmart(
       username,
-      uuid,
+      macAddress,
       espPassword,
       plant.id.toString(),
       plantDetails,

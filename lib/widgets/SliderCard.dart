@@ -7,6 +7,7 @@ class SliderCard extends StatelessWidget {
   final Color color;
   final RxInt value;
   final String unit;
+  final String subText;
 
   final double min;
   final double max;
@@ -20,6 +21,7 @@ class SliderCard extends StatelessWidget {
     required this.onChanged,
     required this.value,
     required this.unit,
+    required this.subText,
     this.min = 0,
     this.max = 100,
   });
@@ -95,7 +97,7 @@ class SliderCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            "Optimizes ventilation for consistent air saturation.",
+            subText,
             style: TextStyle(fontSize: 12, color: Colors.grey[600]),
           ),
         ],

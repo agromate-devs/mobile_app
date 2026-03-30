@@ -1,7 +1,6 @@
+import 'package:agromate_mobile_app/models/Plant.dart';
 import 'package:agromate_mobile_app/utils.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:uuid/uuid.dart';
-
+import 'package:agromate_mobile_app/views/PlantCareSettingsView/PlantCareSettingsView.dart';
 import 'package:esp_smartconfig/esp_smartconfig.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -10,9 +9,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:agromate_mobile_app/models/Plant.dart';
-import 'package:agromate_mobile_app/views/PlantCareSettingsView/PlantCareSettingsView.dart';
 import 'PairingModel.dart';
 
 class PairingViewModel {
@@ -50,7 +48,7 @@ class PairingViewModel {
       Get.offAll(
         () => PlantCareSettingsView(
           plant: plant,
-          uuid: "test-uuid",
+          macAddress: "00:00:00:00:00:00",
           espPassword: "test-password",
         ),
       );
@@ -126,11 +124,14 @@ class PairingViewModel {
   Future<void> _startProvisioning(String wifiName) async {
     bool connected = false;
     final mqttURL = dotenv.env['MQTT_URL']!;
-    final uuid = const Uuid().v4();
     final espPassword = generateRandomPassword(16);
 
     provisioner.listen((response) {
-      debugPrint("Device ${response.bssidText} connected to WiFi!");
+      final macAddress = response.bssidText.replaceAll(":", "").toUpperCase();
+      debugPrint(
+        "Device ${response.bssidText} connected to WiFi as ${macAddress}",
+      );
+
       connected = true;
       provisioner.stop();
       Get.back();
@@ -142,7 +143,7 @@ class PairingViewModel {
           Get.offAll(
             () => PlantCareSettingsView(
               plant: plant,
-              uuid: uuid,
+              macAddress: macAddress,
               espPassword: espPassword,
             ),
           );
@@ -154,7 +155,7 @@ class PairingViewModel {
       ProvisioningRequest.fromStrings(
         ssid: wifiName.replaceAll('"', ''),
         password: pairingModel.password,
-        reservedData: "$mqttURL;$uuid;$espPassword",
+        reservedData: "$mqttURL;$espPassword",
       ),
     );
 
@@ -163,9 +164,12 @@ class PairingViewModel {
 
       provisioner.stop();
       Get.back();
-      showMessageDialog(
+      showMessageDialogCallback(
         "Pairing failed",
         "We couldn't pair your Agrosmart device. Please make sure the device is in pairing mode and try again.",
+        () {
+          Get.back();
+        },
       );
     });
   }
