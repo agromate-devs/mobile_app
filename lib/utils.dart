@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:agromate_mobile_app/views/login/LoginView.dart';
 import 'package:crypto/crypto.dart';
@@ -126,4 +127,16 @@ String _decodeBase64(String str) {
 String getUsername(String token) {
   final payload = parseJwt(token);
   return payload["username"];
+}
+
+String generateRandomPassword(int length) {
+  const chars =
+      'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#\$%^&*()-_=+[]{}|:,.<>?';
+  final rnd = Random.secure();
+  return String.fromCharCodes(
+    Iterable.generate(
+      length,
+      (_) => chars.codeUnitAt(rnd.nextInt(chars.length)),
+    ),
+  );
 }

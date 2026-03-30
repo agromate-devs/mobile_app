@@ -12,12 +12,21 @@ import 'PlantCareSettingsViewModel.dart';
 class PlantCareSettingsView extends StatelessWidget {
   final Plant plant;
   final String uuid;
+  final String espPassword;
   final PlantCareSettingsViewModel viewModel;
 
   static final apiUrl = dotenv.env['API_URL'];
 
-  PlantCareSettingsView({super.key, required this.plant, required this.uuid})
-    : viewModel = PlantCareSettingsViewModel(plant: plant, uuid: uuid);
+  PlantCareSettingsView({
+    super.key,
+    required this.plant,
+    required this.uuid,
+    required this.espPassword,
+  }) : viewModel = PlantCareSettingsViewModel(
+         plant: plant,
+         uuid: uuid,
+         espPassword: espPassword,
+       );
 
   @override
   Widget build(BuildContext context) {

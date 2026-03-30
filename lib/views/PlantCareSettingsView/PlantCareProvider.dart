@@ -9,6 +9,7 @@ class PlantCareProvider extends GetConnect {
   Future<String> registerAgrosmart(
     String username,
     String uuid,
+    String espPassword,
     String plantID,
     PlantDetails plantDetails,
     SharedPreferencesAsync prefs,
@@ -22,6 +23,7 @@ class PlantCareProvider extends GetConnect {
     final Map<String, dynamic> body = {
       'username': username,
       'uuid': uuid,
+      'espPassword': espPassword,
       'plantID': plantID,
     };
     body.addAll(plantDetails.toJson());

@@ -14,9 +14,14 @@ class PlantCareSettingsViewModel {
   final PlantCareProvider plantCareProvider = PlantCareProvider();
   final Plant plant;
   final String uuid;
+  final String espPassword;
   final SharedPreferencesAsync prefs = Get.find();
 
-  PlantCareSettingsViewModel({required this.plant, required this.uuid}) {
+  PlantCareSettingsViewModel({
+    required this.plant,
+    required this.uuid,
+    required this.espPassword,
+  }) {
     fetchUsername();
     setDefaultValues();
   }
@@ -107,9 +112,12 @@ class PlantCareSettingsViewModel {
       enableDaytimeIrrigation: model.enableDaytimeIrrigation.value,
     );
 
+    debugPrint("ESP Password $espPassword");
+
     plantCareProvider.registerAgrosmart(
       username,
       uuid,
+      espPassword,
       plant.id.toString(),
       plantDetails,
       prefs,

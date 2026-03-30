@@ -47,7 +47,13 @@ class PairingViewModel {
       );
       return;
     } else if (GetPlatform.isWeb) {
-      Get.offAll(() => PlantCareSettingsView(plant: plant, uuid: "test-uuid"));
+      Get.offAll(
+        () => PlantCareSettingsView(
+          plant: plant,
+          uuid: "test-uuid",
+          espPassword: "test-password",
+        ),
+      );
       return;
     }
 
@@ -60,7 +66,7 @@ class PairingViewModel {
 
       final info = NetworkInfo();
       final wifiName = await info.getWifiName();
-      print("WiFi Name: $wifiName");
+      debugPrint("WiFi Name: $wifiName");
 
       if (wifiName != null) {
         Get.defaultDialog(
@@ -121,11 +127,10 @@ class PairingViewModel {
     bool connected = false;
     final mqttURL = dotenv.env['MQTT_URL']!;
     final uuid = const Uuid().v4();
+    final espPassword = generateRandomPassword(16);
 
     provisioner.listen((response) {
-      if (kDebugMode) {
-        print("Device ${response.bssidText} connected to WiFi!");
-      }
+      debugPrint("Device ${response.bssidText} connected to WiFi!");
       connected = true;
       provisioner.stop();
       Get.back();
@@ -134,7 +139,13 @@ class PairingViewModel {
         "Agrosmart successfully paired!",
         () async {
           Get.back();
-          Get.offAll(() => PlantCareSettingsView(plant: plant, uuid: uuid));
+          Get.offAll(
+            () => PlantCareSettingsView(
+              plant: plant,
+              uuid: uuid,
+              espPassword: espPassword,
+            ),
+          );
         },
       );
     });
@@ -143,7 +154,7 @@ class PairingViewModel {
       ProvisioningRequest.fromStrings(
         ssid: wifiName.replaceAll('"', ''),
         password: pairingModel.password,
-        reservedData: "$mqttURL;$uuid",
+        reservedData: "$mqttURL;$uuid;$espPassword",
       ),
     );
 
