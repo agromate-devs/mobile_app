@@ -7,7 +7,6 @@ import '../../utils.dart';
 
 class PlantCareProvider extends GetConnect {
   Future<String> registerAgrosmart(
-    String username,
     String macAddress,
     String espPassword,
     String plantID,
@@ -21,7 +20,6 @@ class PlantCareProvider extends GetConnect {
     }
 
     final Map<String, dynamic> body = {
-      'username': username,
       'macAddress': macAddress,
       'espPassword': espPassword,
       'plantID': plantID,

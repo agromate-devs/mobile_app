@@ -143,7 +143,6 @@ class PlantCareSettingsViewModel {
     debugPrint("ESP Password $espPassword");
 
     plantCareProvider.registerAgrosmart(
-      username,
       macAddress,
       espPassword,
       plant.id.toString(),
