@@ -1,11 +1,10 @@
 import 'package:agromate_mobile_app/utils.dart';
 import 'package:agromate_mobile_app/views/HomePage/HomePageViewModel.dart';
 import 'package:agromate_mobile_app/widgets/AgromateAppBar.dart';
+import 'package:agromate_mobile_app/widgets/AgrosmartMetricsCard.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-//import 'MainUIViewModel.dart';
 
 class HomePageView extends StatelessWidget {
   @override
@@ -20,10 +19,11 @@ class HomePageView extends StatelessWidget {
           return Center(child: CircularProgressIndicator());
         }
 
-        homePageViewModel.setJWT(parseJwt(snapshot.data!));
+        homePageViewModel.init(parseJwt(snapshot.data!));
 
         return Scaffold(
           body: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               AgromateAppBar(
                 title: "Hello ${homePageViewModel.username}",
@@ -41,29 +41,85 @@ class HomePageView extends StatelessWidget {
                   ),
                 ),
               ),
-              const Expanded(
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        "You don't have any plants yet.",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.black54,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        "Please search for plants to add to your collection.",
-                        style: TextStyle(
-                          fontSize: 16,
-                          color: Colors.black54,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
+              const Padding(
+                padding: EdgeInsetsGeometry.directional(top: 20, start: 20),
+                child: Text(
+                  "My Plants",
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF1E3A5F),
                   ),
+                ),
+              ),
+              Expanded(
+                child: Obx(
+                  () => homePageViewModel.agrosmarts.isEmpty
+                      ? const Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                "You don't have any plants yet.",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.black54,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                "Please search for plants to add to your collection.",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.black54,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ],
+                          ),
+                        )
+                      : ListView.builder(
+                          itemCount: homePageViewModel.agrosmarts.length,
+                          itemBuilder: (context, index) {
+                            final agrosmart =
+                                homePageViewModel.agrosmarts[index];
+                            return FutureBuilder(
+                              future: homePageViewModel.getMetricsForAgrosmart(
+                                agrosmart.macAddress,
+                              ),
+                              builder: (context, snapshot) {
+                                if (snapshot.connectionState ==
+                                    ConnectionState.waiting) {
+                                  return Container(
+                                    padding: const EdgeInsets.all(20),
+                                    child: Center(
+                                      child: CircularProgressIndicator(),
+                                    ),
+                                  );
+                                }
+
+                                if (snapshot.hasError ||
+                                    snapshot.data == null) {
+                                  return AgrosmartMetricsCard(
+                                    metrics: null,
+                                    plant: agrosmart.plant,
+                                    id: agrosmart.macAddress,
+                                  );
+                                }
+
+                                final metricsData = snapshot.data;
+                                debugPrint(
+                                  "Metrics for ${agrosmart.plant.name}: $metricsData",
+                                );
+                                return AgrosmartMetricsCard(
+                                  metrics: metricsData[0],
+                                  plant: agrosmart.plant,
+                                  id: agrosmart.macAddress,
+                                );
+                              },
+                            );
+                          },
+                        ),
                 ),
               ),
             ],
