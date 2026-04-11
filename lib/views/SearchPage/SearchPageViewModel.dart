@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../models/Plant.dart';
 import '../../utils.dart';
-import '../../widgets/PlantDetailPage.dart';
+import '../PlantDetailPage/PlantDetailPageView.dart';
 import 'SearchPageProvider.dart';
 
 class SearchPageViewModel {
