@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../AgrosmartDetail/AgrosmartDetailView.dart';
+
 class HomePageViewModel {
   HomePageModel homePageModel = HomePageModel();
   late Map<String, dynamic> jwt;
@@ -31,5 +33,9 @@ class HomePageViewModel {
 
   Future<dynamic> getMetricsForAgrosmart(String macAddress) async {
     return await homePageProvider.getAgrosmarMetrics(macAddress, prefs);
+  }
+
+  void goToAgrosmartDetail(OwnedAgrosmart agrosmart) {
+    Get.to(() => AgrosmartDetailView(agrosmart: agrosmart));
   }
 }

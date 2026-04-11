@@ -98,23 +98,33 @@ class HomePageView extends StatelessWidget {
                                   );
                                 }
 
+                                Widget card;
                                 if (snapshot.hasError ||
                                     snapshot.data == null) {
-                                  return AgrosmartMetricsCard(
+                                  card = AgrosmartMetricsCard(
                                     metrics: null,
+                                    plant: agrosmart.plant,
+                                    id: agrosmart.macAddress,
+                                  );
+                                } else {
+                                  final metricsData = snapshot.data;
+                                  debugPrint(
+                                    "Metrics for ${agrosmart.plant.name}: $metricsData",
+                                  );
+                                  card = AgrosmartMetricsCard(
+                                    metrics: metricsData[0],
                                     plant: agrosmart.plant,
                                     id: agrosmart.macAddress,
                                   );
                                 }
 
-                                final metricsData = snapshot.data;
-                                debugPrint(
-                                  "Metrics for ${agrosmart.plant.name}: $metricsData",
-                                );
-                                return AgrosmartMetricsCard(
-                                  metrics: metricsData[0],
-                                  plant: agrosmart.plant,
-                                  id: agrosmart.macAddress,
+                                return InkWell(
+                                  onTap: () {
+                                    homePageViewModel.goToAgrosmartDetail(
+                                      agrosmart,
+                                    );
+                                  },
+                                  child: card,
                                 );
                               },
                             );

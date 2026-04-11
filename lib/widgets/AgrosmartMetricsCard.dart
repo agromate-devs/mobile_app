@@ -2,6 +2,8 @@ import 'package:agromate_mobile_app/models/Plant.dart';
 import 'package:agromate_mobile_app/widgets/PlantCard.dart';
 import 'package:flutter/material.dart';
 
+import '../utils.dart';
+
 class AgrosmartMetricsCard extends StatelessWidget {
   final Map<String, dynamic>? metrics;
   final Plant plant;
@@ -49,7 +51,7 @@ class AgrosmartMetricsCard extends StatelessWidget {
     final humidity = metrics?['humidity'];
     final soil = metrics?['soil'];
     final light = metrics?['light'];
-    final timestamp = metrics?['time'].toString() ?? '';
+    final timestamp = metrics?['_time'].toString() ?? '';
 
     final imageSize = 80.0;
 
@@ -114,7 +116,7 @@ class AgrosmartMetricsCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  "Last updated: ${_formatTimestamp(timestamp)}",
+                  "Last updated: ${formatTimestamp(timestamp)}",
                   style: TextStyle(
                     fontSize: 12,
                     color: Colors.black45,
@@ -127,21 +129,6 @@ class AgrosmartMetricsCard extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  String _formatTimestamp(String timestamp) {
-    try {
-      debugPrint("Original timestamp: ${timestamp.split('.').first}");
-
-      final dateTime = DateTime.fromMillisecondsSinceEpoch(
-        int.parse(timestamp.split('.').first),
-      );
-      debugPrint("Parsed timestamp: $dateTime");
-      return '${dateTime.day}/${dateTime.month}/${dateTime.year} ${dateTime.hour}:${dateTime.minute.toString().padLeft(2, '0')}';
-    } catch (e) {
-      debugPrint("Error parsing timestamp: $e");
-      return timestamp;
-    }
   }
 }
 

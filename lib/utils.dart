@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:agromate_mobile_app/views/login/LoginView.dart';
 import 'package:crypto/crypto.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -58,6 +59,16 @@ void showMessageDialogCallback(
     middleText: message,
     textConfirm: "OK",
     onConfirm: callback,
+  );
+}
+
+void confirmDialog(String title, String message, Function() onConfirm) {
+  Get.defaultDialog(
+    title: title,
+    middleText: message,
+    textCancel: "Cancel",
+    textConfirm: "OK",
+    onConfirm: onConfirm,
   );
 }
 
@@ -139,4 +150,16 @@ String generateRandomPassword(int length) {
       (_) => chars.codeUnitAt(rnd.nextInt(chars.length)),
     ),
   );
+}
+
+String formatTimestamp(String timestamp, {bool shortTimestamp = false}) {
+  try {
+    debugPrint("Original timestamp: ${timestamp.split('.').first}");
+
+    final splittedTimestamp = timestamp.split("T");
+    return "${splittedTimestamp[0]} ${splittedTimestamp[1].split(".").first}";
+  } catch (e) {
+    debugPrint("Error parsing timestamp: $e");
+    return timestamp;
+  }
 }
