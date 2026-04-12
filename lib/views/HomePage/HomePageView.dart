@@ -78,57 +78,64 @@ class HomePageView extends StatelessWidget {
                             ],
                           ),
                         )
-                      : ListView.builder(
-                          itemCount: homePageViewModel.agrosmarts.length,
-                          itemBuilder: (context, index) {
-                            final agrosmart =
-                                homePageViewModel.agrosmarts[index];
-                            return FutureBuilder(
-                              future: homePageViewModel.getMetricsForAgrosmart(
-                                agrosmart.macAddress,
-                              ),
-                              builder: (context, snapshot) {
-                                if (snapshot.connectionState ==
-                                    ConnectionState.waiting) {
-                                  return Container(
-                                    padding: const EdgeInsets.all(20),
-                                    child: Center(
-                                      child: CircularProgressIndicator(),
-                                    ),
-                                  );
-                                }
-
-                                Widget card;
-                                if (snapshot.hasError ||
-                                    snapshot.data == null) {
-                                  card = AgrosmartMetricsCard(
-                                    metrics: null,
-                                    plant: agrosmart.plant,
-                                    id: agrosmart.macAddress,
-                                  );
-                                } else {
-                                  final metricsData = snapshot.data;
-                                  debugPrint(
-                                    "Metrics for ${agrosmart.plant.name}: $metricsData",
-                                  );
-                                  card = AgrosmartMetricsCard(
-                                    metrics: metricsData[0],
-                                    plant: agrosmart.plant,
-                                    id: agrosmart.macAddress,
-                                  );
-                                }
-
-                                return InkWell(
-                                  onTap: () {
-                                    homePageViewModel.goToAgrosmartDetail(
-                                      agrosmart,
-                                    );
-                                  },
-                                  child: card,
-                                );
-                              },
-                            );
+                      : RefreshIndicator(
+                          onRefresh: () {
+                            debugPrint("Refreshing plants...");
+                            return homePageViewModel.getAgrosmarts();
                           },
+                          child: ListView.builder(
+                            itemCount: homePageViewModel.agrosmarts.length,
+                            itemBuilder: (context, index) {
+                              final agrosmart =
+                                  homePageViewModel.agrosmarts[index];
+                              return FutureBuilder(
+                                future: homePageViewModel
+                                    .getMetricsForAgrosmart(
+                                      agrosmart.macAddress,
+                                    ),
+                                builder: (context, snapshot) {
+                                  if (snapshot.connectionState ==
+                                      ConnectionState.waiting) {
+                                    return Container(
+                                      padding: const EdgeInsets.all(20),
+                                      child: Center(
+                                        child: CircularProgressIndicator(),
+                                      ),
+                                    );
+                                  }
+
+                                  Widget card;
+                                  if (snapshot.hasError ||
+                                      snapshot.data == null) {
+                                    card = AgrosmartMetricsCard(
+                                      metrics: null,
+                                      plant: agrosmart.plant,
+                                      id: agrosmart.macAddress,
+                                    );
+                                  } else {
+                                    final metricsData = snapshot.data;
+                                    debugPrint(
+                                      "Metrics for ${agrosmart.plant.name}: $metricsData",
+                                    );
+                                    card = AgrosmartMetricsCard(
+                                      metrics: metricsData[0],
+                                      plant: agrosmart.plant,
+                                      id: agrosmart.macAddress,
+                                    );
+                                  }
+
+                                  return InkWell(
+                                    onTap: () {
+                                      homePageViewModel.goToAgrosmartDetail(
+                                        agrosmart,
+                                      );
+                                    },
+                                    child: card,
+                                  );
+                                },
+                              );
+                            },
+                          ),
                         ),
                 ),
               ),

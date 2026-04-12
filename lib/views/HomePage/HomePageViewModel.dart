@@ -12,12 +12,12 @@ class HomePageViewModel {
   HomePageProvider homePageProvider = HomePageProvider();
   final SharedPreferencesAsync prefs = Get.find();
 
-  void init(Map<String, dynamic> token) async {
-    jwt = token;
-    homePageModel.setUsername(jwt['username']);
+  Future<void> getAgrosmarts() async {
     final result = await homePageProvider.getAgrosmarts(prefs);
 
-    //  debugPrint("Agrosmarts fetched: $result");
+    // Empty list before adding new items to avoid duplicates
+    homePageModel.agrosmarts.removeRange(0, homePageModel.agrosmarts.length);
+
     if (result.isNotEmpty) {
       final List<dynamic> agrosmartsJson = result as List<dynamic>;
       for (var agrosmartJson in agrosmartsJson) {
@@ -25,6 +25,12 @@ class HomePageViewModel {
         homePageModel.addAgrosmart(OwnedAgrosmart.fromJson(agrosmartJson));
       }
     }
+  }
+
+  void init(Map<String, dynamic> token) async {
+    jwt = token;
+    homePageModel.setUsername(jwt['username']);
+    await getAgrosmarts();
   }
 
   String get username => homePageModel.username;
@@ -38,4 +44,6 @@ class HomePageViewModel {
   void goToAgrosmartDetail(OwnedAgrosmart agrosmart) {
     Get.to(() => AgrosmartDetailView(agrosmart: agrosmart));
   }
+
+  Future<void> refreshAgrosmarts() async {}
 }

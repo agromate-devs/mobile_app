@@ -110,7 +110,7 @@ class PlantCareSettingsViewModel {
     model.setEnableDaytimeIrrigation(value);
   }
 
-  void applyChanges() {
+  void applyChanges() async {
     if (model.targetHumidity.value == 0) {
       showMessageDialogCallback(
         "Invalid Settings",
@@ -142,7 +142,7 @@ class PlantCareSettingsViewModel {
 
     debugPrint("ESP Password $espPassword");
 
-    plantCareProvider.registerAgrosmart(
+    await plantCareProvider.registerAgrosmart(
       macAddress,
       espPassword,
       plant.id.toString(),
