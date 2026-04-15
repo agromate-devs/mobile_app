@@ -1,6 +1,6 @@
 class PlantDetails {
   final int soilMoisture;
-  final int humidity;
+  final int targetHumidity;
   final int lightIntensity;
   final double temperatureMin;
   final double temperatureMax;
@@ -13,7 +13,7 @@ class PlantDetails {
 
   PlantDetails({
     required this.soilMoisture,
-    required this.humidity,
+    required this.targetHumidity,
     required this.lightIntensity,
     required this.temperatureMin,
     required this.temperatureMax,
@@ -28,7 +28,7 @@ class PlantDetails {
   Map<String, dynamic> toJson() {
     return {
       'soilMoisture': soilMoisture,
-      'targetHumidity': humidity,
+      'targetHumidity': targetHumidity,
       'lightIntensity': lightIntensity,
       'temperatureMin': temperatureMin,
       'temperatureMax': temperatureMax,
@@ -43,8 +43,8 @@ class PlantDetails {
 
   factory PlantDetails.fromJson(Map<String, dynamic> json) {
     return PlantDetails(
-      soilMoisture: json['soilMoisture'] ?? 50,
-      humidity: json['humidity'],
+      soilMoisture: json['soilMoisture'],
+      targetHumidity: json['targetHumidity'],
       lightIntensity: json['lightIntensity'],
       temperatureMin: json["temperatureMin"],
       temperatureMax: json["temperatureMax"],

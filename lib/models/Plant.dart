@@ -58,11 +58,11 @@ class Plant {
     }
   }
 
-  double get temperatureMin => details?.temperatureMin ?? 0;
+  double get temperatureMin => details.temperatureMin ?? 0;
 
-  double get temperatureMax => details?.temperatureMax ?? 0;
+  double get temperatureMax => details.temperatureMax ?? 0;
 
-  int get humidity => details?.humidity ?? 0;
+  int get humidity => details.targetHumidity ?? 0;
 
   ColorName getLightColor() {
     if (details.lightColor == Colors.red.toARGB32()) {
@@ -82,24 +82,5 @@ class Plant {
     } else {
       return ColorName("White", Colors.white);
     }
-    // switch (lightColor) {
-    //   case LightColor.RED:
-    //     return Colors.red;
-    //   case LightColor.GREEN:
-    //     return Colors.green;
-    //   case LightColor.BLUE:
-    //     return Colors.blue;
-    //   case LightColor.YELLOW:
-    //     return Colors.yellow;
-    //   case LightColor.ORANGE:
-    //     return Colors.orange;
-    //   case LightColor.PURPLE:
-    //     return Colors.purple;
-    //   case LightColor.MAGENTA:
-    //     return Colors.pink;
-    //   case LightColor.WHITE:
-    //   default:
-    //     return Colors.white;
-    // }
   }
 }

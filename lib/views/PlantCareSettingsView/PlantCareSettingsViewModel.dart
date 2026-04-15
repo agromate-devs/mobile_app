@@ -50,7 +50,7 @@ class PlantCareSettingsViewModel {
   void setDefaultValues() {
     final details = plant.details;
 
-    model.setTargetHumidity(details.humidity);
+    model.setTargetHumidity(details.targetHumidity);
     model.setSoilMoisture(details.soilMoisture);
     model.setLightIntensity(details.lightIntensity);
     model.setTemperatureRange(
@@ -122,7 +122,7 @@ class PlantCareSettingsViewModel {
     }
     final plantDetails = PlantDetails(
       soilMoisture: model.soilMoistureThreshold.value,
-      humidity: model.targetHumidity.value,
+      targetHumidity: model.targetHumidity.value,
       lightIntensity: model.lightIntensity.value,
       temperatureMin: model.temperatureRange.value.start,
       temperatureMax: model.temperatureRange.value.end,
