@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../utils.dart';
 import '../MainUI/MainUI.dart';
+import '../PlantCareSettingsView/PlantCareSettingsView.dart';
 
 class AgrosmartDetailViewModel {
   final AgrosmartDetailModel _model = AgrosmartDetailModel();
@@ -136,6 +137,16 @@ class AgrosmartDetailViewModel {
           );
         }
       },
+    );
+  }
+
+  Future<void> modifyAgrosmart() async {
+    Get.to(
+      () => PlantCareSettingsView(
+        plant: agrosmart.plant,
+        macAddress: agrosmart.macAddress,
+        espPassword: "", // No need for password when modifying
+      ),
     );
   }
 }

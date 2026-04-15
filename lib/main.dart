@@ -27,7 +27,6 @@ void main() async {
               borderRadius: BorderRadius.circular(8),
             ),
             foregroundColor: Colors.white,
-            // Colore del testo
             textStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             elevation: 2,
           ),

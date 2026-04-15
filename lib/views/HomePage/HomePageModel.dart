@@ -10,7 +10,7 @@ class OwnedAgrosmart {
   static OwnedAgrosmart fromJson(Map<String, dynamic> json) {
     return OwnedAgrosmart(
       macAddress: json['macAddress'],
-      plant: Plant.fromJson(json['plant']),
+      plant: Plant.fromJson({...json['plant'], ...json['plantConfig']}),
     );
   }
 }
@@ -20,7 +20,7 @@ class HomePageModel {
   RxList<OwnedAgrosmart> agrosmarts = <OwnedAgrosmart>[].obs;
 
   String get username => _username;
-  
+
   void setUsername(String value) {
     _username = value;
   }

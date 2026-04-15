@@ -224,6 +224,16 @@ class _AgrosmartDetailViewState extends State<AgrosmartDetailView> {
                         ),
                         const SizedBox(height: verticalSpacing),
                         AgromateButton(
+                          text: "Modify",
+                          icon: Icons.mode,
+                          onPressed: () async {
+                            await _viewModel.modifyAgrosmart();
+                            // await _viewModel.deleteAgrosmart();
+                          },
+                          color: Color(0xFF2ECC71),
+                        ),
+                        const SizedBox(height: verticalSpacing),
+                        AgromateButton(
                           text: "Delete",
                           icon: Icons.delete_forever_rounded,
                           onPressed: () async {

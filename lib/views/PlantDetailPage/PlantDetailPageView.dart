@@ -182,11 +182,9 @@ class PlantDetailPage extends StatelessWidget {
         const SizedBox(height: 12),
         _buildCharacteristicCard(
           icon: Icons.light_mode,
-          iconColor: characteristics.getLightColor(),
+          iconColor: characteristics.getLightColor().color,
           label: 'Light color',
-          value:
-              characteristics.lightColor?.name.toLowerCase().capitalizeFirst ??
-              'White',
+          value: characteristics.getLightColor().name,
         ),
       ],
     );

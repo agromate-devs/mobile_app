@@ -6,6 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../models/PlantDetails.dart';
+import '../SearchPage/SearchPageView.dart';
 import 'PlantCareSettingsModel.dart';
 
 class PlantCareSettingsViewModel {
@@ -36,34 +38,31 @@ class PlantCareSettingsViewModel {
 
   String get username => _username.value;
 
+  void goBack() {
+    // In case of update just go back
+    if (espPassword == "") {
+      Get.back();
+    } else {
+      Get.to(() => SearchPageView());
+    }
+  }
+
   void setDefaultValues() {
-    model.setTargetHumidity(plant.humidity.toInt());
-    model.setSoilMoisture(
-      plant.drynessThreshold == null ? 0 : plant.drynessThreshold!,
-    );
-    model.setLightIntensity(
-      plant.lightIntensity == null ? 0 : plant.lightIntensity!,
-    );
+    final details = plant.details;
+
+    model.setTargetHumidity(details.humidity);
+    model.setSoilMoisture(details.soilMoisture);
+    model.setLightIntensity(details.lightIntensity);
     model.setTemperatureRange(
-      RangeValues(
-        plant.temperatureMin.toDouble(),
-        plant.temperatureMax.toDouble(),
-      ),
+      RangeValues(details.temperatureMin, details.temperatureMax),
     );
-    model.setLightDuration(
-      plant.lightDuration == null ? 0 : plant.lightDuration!,
-    );
-    model.setLightColor(plant.getLightColor());
-    model.setIsTimeBasedIrrigationEnabled(
-      plant.wateringFrequency != null && plant.wateringDuration != null,
-    );
-    model.setIrrigationFrequency(
-      plant.wateringFrequency == null ? 0 : plant.wateringFrequency!,
-    );
-    model.setIrrigationDuration(
-      plant.wateringDuration == null ? 0 : plant.wateringDuration!,
-    );
-    model.setEnableDaytimeIrrigation(plant.wateringAtLight!);
+    model.setLightDuration(details.lightDuration);
+    print("Light Color: ${details.lightColor}");
+    model.setLightColor(plant.getLightColor().color);
+    model.setIsTimeBasedIrrigationEnabled(details.isTimeBasedIrrigationEnabled);
+    model.setIrrigationFrequency(details.wateringFrequency ?? 0);
+    model.setIrrigationDuration(details.wateringDuration ?? 0);
+    model.setEnableDaytimeIrrigation(details.enableDaytimeIrrigation);
   }
 
   void setSoilMoisture(double value) {
@@ -123,32 +122,37 @@ class PlantCareSettingsViewModel {
     }
     final plantDetails = PlantDetails(
       soilMoisture: model.soilMoistureThreshold.value,
-      targetHumidity: model.targetHumidity.value,
+      humidity: model.targetHumidity.value,
       lightIntensity: model.lightIntensity.value,
       temperatureMin: model.temperatureRange.value.start,
       temperatureMax: model.temperatureRange.value.end,
       lightDuration: model.lightDuration.value,
-      lightColor:
-          '#${model.lightColor.value.value.toRadixString(16).padLeft(8, '0').substring(2)}',
+      lightColor: model.lightColor.value.toARGB32(),
       isTimeBasedIrrigationEnabled: model.isTimeBasedIrrigationEnabled.value,
-      irrigationFrequency: model.isTimeBasedIrrigationEnabled.value
+      wateringFrequency: model.isTimeBasedIrrigationEnabled.value
           ? model.irrigationFrequency.value
           : null,
-      irrigationDuration: model.isTimeBasedIrrigationEnabled.value
+      wateringDuration: model.isTimeBasedIrrigationEnabled.value
           ? model.irrigationDuration.value
           : null,
       enableDaytimeIrrigation: model.enableDaytimeIrrigation.value,
     );
+    plant.details = plantDetails;
 
     debugPrint("ESP Password $espPassword");
 
-    await plantCareProvider.registerAgrosmart(
-      macAddress,
-      espPassword,
-      plant.id.toString(),
-      plantDetails,
-      prefs,
-    );
+    if (espPassword == "") {
+      await plantCareProvider.updateAgrosmart(macAddress, plantDetails, prefs);
+    } else {
+      await plantCareProvider.registerAgrosmart(
+        macAddress,
+        espPassword,
+        plant.id.toString(),
+        plantDetails,
+        prefs,
+      );
+    }
+
     // Here we could make an API call to save settings
     showMessageDialogCallback(
       "Settings Applied",

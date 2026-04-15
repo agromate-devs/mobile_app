@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 
-enum LightColor { WHITE, RED, GREEN, BLUE, YELLOW, ORANGE, PURPLE, MAGENTA }
+import 'PlantDetails.dart';
+
+class ColorName {
+  final String name;
+  final Color color;
+
+  ColorName(this.name, this.color);
+}
 
 class Plant {
   int id;
@@ -8,17 +15,8 @@ class Plant {
   String imageCopyright;
   String description;
   String name;
-  double temperatureMin;
-  double temperatureMax;
-  int humidity;
-  LightColor? lightColor;
   Color plantColor;
-  int? lightIntensity;
-  int? lightDuration;
-  int? wateringFrequency;
-  int? drynessThreshold;
-  bool? wateringAtLight;
-  int? wateringDuration;
+  PlantDetails details;
   int difficultyLevel;
 
   Plant({
@@ -27,29 +25,16 @@ class Plant {
     required this.imageCopyright,
     required this.description,
     required this.name,
-    required this.temperatureMin,
-    required this.temperatureMax,
-    required this.humidity,
-    required this.lightColor,
     required this.plantColor,
-    this.lightIntensity,
-    this.lightDuration,
-    this.wateringFrequency,
-    this.drynessThreshold,
-    this.wateringAtLight,
-    this.wateringDuration = 10,
+    required this.details,
     this.difficultyLevel = 0,
   });
 
   factory Plant.fromJson(Map<String, dynamic> json) {
     Color plantColor = const Color(0xFF2ECC71); // Fallback color(green)
-    if (json['plantColor'] != null && json['plantColor'].isNotEmpty) {
+    if (json['plantColor'] != null) {
       try {
-        String hexColor = json['plantColor'].toString().replaceFirst('#', '');
-        if (hexColor.length == 6) {
-          hexColor = 'ff$hexColor';
-        }
-        plantColor = Color(int.parse(hexColor, radix: 16));
+        plantColor = Color(json['plantColor']);
       } catch (e) {
         debugPrint('Error during color conversion: $e');
       }
@@ -57,26 +42,13 @@ class Plant {
 
     try {
       return Plant(
-        id: json['id'],
-        image: json['image'],
-        imageCopyright: json['imageCopyright'],
-        description: json['description'],
-        name: json['name'],
-        temperatureMin: (json['temperatureMin'] as int).toDouble(),
-        temperatureMax: (json['temperatureMax'] as int).toDouble(),
-        humidity: (json['humidity'] as int),
-        lightColor: json['lightColor'] != null
-            ? LightColor.values.byName(
-                json['lightColor'].toString().toUpperCase(),
-              )
-            : LightColor.WHITE,
+        id: (json['id'] as int?) ?? 0,
+        image: json['image']?.toString() ?? '',
+        imageCopyright: json['imageCopyright']?.toString() ?? '',
+        description: json['description']?.toString() ?? '',
+        name: json['name']?.toString() ?? '',
         plantColor: plantColor,
-        lightIntensity: (json['lightIntensity'] as int?),
-        lightDuration: json['lightDuration'],
-        wateringFrequency: json['wateringFrequency'],
-        drynessThreshold: (json['drynessThreshold'] as int?),
-        wateringAtLight: json['wateringAtLight'],
-        wateringDuration: json['wateringDuration'],
+        details: PlantDetails.fromJson(json),
         difficultyLevel: json['difficultyLevel'] != null
             ? (json['difficultyLevel'] as int)
             : 0,
@@ -86,25 +58,48 @@ class Plant {
     }
   }
 
-  Color getLightColor() {
-    switch (lightColor) {
-      case LightColor.RED:
-        return Colors.red;
-      case LightColor.GREEN:
-        return Colors.green;
-      case LightColor.BLUE:
-        return Colors.blue;
-      case LightColor.YELLOW:
-        return Colors.yellow;
-      case LightColor.ORANGE:
-        return Colors.orange;
-      case LightColor.PURPLE:
-        return Colors.purple;
-      case LightColor.MAGENTA:
-        return Colors.pink;
-      case LightColor.WHITE:
-      default:
-        return Colors.white;
+  double get temperatureMin => details?.temperatureMin ?? 0;
+
+  double get temperatureMax => details?.temperatureMax ?? 0;
+
+  int get humidity => details?.humidity ?? 0;
+
+  ColorName getLightColor() {
+    if (details.lightColor == Colors.red.toARGB32()) {
+      return ColorName("Red", Colors.red);
+    } else if (details.lightColor == Colors.green.toARGB32()) {
+      return ColorName("Green", Colors.green);
+    } else if (details.lightColor == Colors.blue.toARGB32()) {
+      return ColorName("Blue", Colors.blue);
+    } else if (details.lightColor == Colors.yellow.toARGB32()) {
+      return ColorName("Yellow", Colors.yellow);
+    } else if (details.lightColor == Colors.orange.toARGB32()) {
+      return ColorName("Orange", Colors.orange);
+    } else if (details.lightColor == Colors.purple.toARGB32()) {
+      return ColorName("Purple", Colors.purple);
+    } else if (details.lightColor == Colors.pink.toARGB32()) {
+      return ColorName("Pink", Colors.pink);
+    } else {
+      return ColorName("White", Colors.white);
     }
+    // switch (lightColor) {
+    //   case LightColor.RED:
+    //     return Colors.red;
+    //   case LightColor.GREEN:
+    //     return Colors.green;
+    //   case LightColor.BLUE:
+    //     return Colors.blue;
+    //   case LightColor.YELLOW:
+    //     return Colors.yellow;
+    //   case LightColor.ORANGE:
+    //     return Colors.orange;
+    //   case LightColor.PURPLE:
+    //     return Colors.purple;
+    //   case LightColor.MAGENTA:
+    //     return Colors.pink;
+    //   case LightColor.WHITE:
+    //   default:
+    //     return Colors.white;
+    // }
   }
 }

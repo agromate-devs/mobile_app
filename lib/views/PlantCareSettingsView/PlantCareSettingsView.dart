@@ -1,5 +1,4 @@
 import 'package:agromate_mobile_app/models/Plant.dart';
-import 'package:agromate_mobile_app/views/SearchPage/SearchPageView.dart';
 import 'package:agromate_mobile_app/widgets/ColorPickerSelector.dart';
 import 'package:agromate_mobile_app/widgets/RangeSliderCard.dart';
 import 'package:agromate_mobile_app/widgets/SliderCard.dart';
@@ -12,6 +11,8 @@ import 'PlantCareSettingsViewModel.dart';
 class PlantCareSettingsView extends StatelessWidget {
   final Plant plant;
   final String macAddress;
+
+  // If empty string, the agrosmart will be modified
   final String espPassword;
   final PlantCareSettingsViewModel viewModel;
 
@@ -36,7 +37,7 @@ class PlantCareSettingsView extends StatelessWidget {
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Get.to(() => SearchPageView()),
+          onPressed: () => {viewModel.goBack()},
         ),
       ),
       body: SingleChildScrollView(
@@ -250,7 +251,12 @@ class PlantCareSettingsView extends StatelessWidget {
               child: ElevatedButton.icon(
                 onPressed: viewModel.applyChanges,
                 icon: const Icon(Icons.check_circle, size: 24),
-                label: const Text("Assign plant to Agrosmart"),
+                label: Text(
+                  espPassword == ""
+                      ? "Update"
+                      : "Assign"
+                            " plant to Agrosmart",
+                ),
               ),
             ),
           ],
