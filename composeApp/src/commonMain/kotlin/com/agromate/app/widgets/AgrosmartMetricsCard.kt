@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.agromate.app.models.Plant
 import com.agromate.app.utils.Config
+import com.agromate.app.utils.formatDecimals
 import com.agromate.app.utils.formatTimestamp
 
 @Composable
@@ -51,11 +52,11 @@ fun AgrosmartMetricsCard(
             Text("${plant.name} - $suffix", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1E3A5F))
             Row {
                 if (temperature != null) {
-                    MetricBox(title = "Temperature", value = "%.2f".format(temperature), unit = "°C")
+                    MetricBox(title = "Temperature", value = "${temperature.formatDecimals(2)}", unit = "°C")
                     Spacer(Modifier.width(24.dp))
                 }
                 if (humidity != null) {
-                    MetricBox(title = "Humidity", value = "%.2f".format(humidity), unit = "%")
+                    MetricBox(title = "Humidity", value = "${humidity.formatDecimals(2)}", unit = "%")
                 }
             }
             Spacer(Modifier.height(8.dp))

@@ -66,6 +66,7 @@ fun MainScreen(navController: NavController) {
             1 -> SearchScreen(navController = navController)
             2 -> WishlistScreen(navController = navController)
             3 -> ProfileScreen(navController = navController)
+            else -> HomeScreen(navController = navController)
         }
     }
 }

@@ -93,6 +93,10 @@ class PlantCareSettingsViewModel(
             _message.value = Pair("Invalid Settings", "Target humidity cannot be zero.")
             return
         }
+        if (s.temperatureMin >= s.temperatureMax) {
+            _message.value = Pair("Invalid Settings", "Minimum temperature must be less than maximum temperature.")
+            return
+        }
         val details = PlantDetails(
             soilMoisture = s.soilMoistureThreshold,
             targetHumidity = s.targetHumidity,

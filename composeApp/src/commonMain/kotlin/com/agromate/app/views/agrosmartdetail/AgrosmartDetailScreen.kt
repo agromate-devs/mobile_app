@@ -24,6 +24,7 @@ import com.agromate.app.navigation.MainRoute
 import com.agromate.app.navigation.NavigationState
 import com.agromate.app.utils.Config
 import com.agromate.app.utils.formatTimestamp
+import com.agromate.app.utils.formatDecimals
 import com.agromate.app.widgets.AgromateButton
 import com.agromate.app.widgets.LineChart
 
@@ -156,9 +157,9 @@ private fun LatestMetricsCard(metric: AgrosmartMetric) {
             Text("Latest detection", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, color = Color(0xFF1E3A5F)))
             Spacer(Modifier.height(12.dp))
             Row {
-                MetricTile(label = "Mean Temperature", value = "${metric.temperature.format(1)} °C", modifier = Modifier.weight(1f))
+                MetricTile(label = "Mean Temperature", value = "${metric.temperature.formatDecimals(1)} °C", modifier = Modifier.weight(1f))
                 Spacer(Modifier.width(12.dp))
-                MetricTile(label = "Mean Humidity", value = "${metric.humidity.format(1)} %", modifier = Modifier.weight(1f))
+                MetricTile(label = "Mean Humidity", value = "${metric.humidity.formatDecimals(1)} %", modifier = Modifier.weight(1f))
             }
             Spacer(Modifier.height(10.dp))
             Text("Updated: ${formatTimestamp(metric.time).split(" ").first()}", color = Color.Gray, style = MaterialTheme.typography.bodySmall)
@@ -222,5 +223,3 @@ private fun ControlActionDialog(isHydrate: Boolean, onConfirm: (Int) -> Unit, on
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
     )
 }
-
-private fun Double.format(digits: Int) = "%.${digits}f".format(this)

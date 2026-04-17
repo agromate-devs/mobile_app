@@ -52,7 +52,10 @@ class PairingViewModel(val plant: Plant) : ViewModel() {
     }
 
     fun confirmPairing(ssid: String) {
-        if (_wifiPassword.value.length < 8) return
+        if (_wifiPassword.value.length < 8) {
+            _state.value = PairingUiState.Failure
+            return
+        }
         _state.value = PairingUiState.Pairing
         val espPassword = generateRandomPassword(16)
         pairingHelper.startProvisioning(

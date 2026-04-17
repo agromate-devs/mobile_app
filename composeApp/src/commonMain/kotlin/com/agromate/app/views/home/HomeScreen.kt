@@ -28,12 +28,6 @@ fun HomeScreen(navController: NavController, viewModel: HomeViewModel = viewMode
             subTitle = "Welcome to Agromate!",
             showAvatar = true,
         )
-        Padding(padding = PaddingValues(start = 20.dp, top = 20.dp)) {
-            Text(
-                text = "My Plants",
-                style = MaterialTheme.typography.titleLarge,
-            )
-        }
         if (isLoading) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
@@ -46,6 +40,11 @@ fun HomeScreen(navController: NavController, viewModel: HomeViewModel = viewMode
                 }
             }
         } else {
+            Text(
+                text = "My Plants",
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(start = 20.dp, top = 20.dp),
+            )
             LazyColumn(modifier = Modifier.fillMaxSize()) {
                 items(agrosmarts) { agrosmart ->
                     AgrosmartMetricsCardWithData(agrosmart = agrosmart, viewModel = viewModel, navController = navController)
@@ -84,9 +83,4 @@ private fun AgrosmartMetricsCardWithData(
             }
         )
     }
-}
-
-@Composable
-private fun Padding(padding: PaddingValues, content: @Composable () -> Unit) {
-    Box(modifier = Modifier.padding(padding)) { content() }
 }
