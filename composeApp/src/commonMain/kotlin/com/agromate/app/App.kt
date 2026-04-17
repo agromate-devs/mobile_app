@@ -2,21 +2,21 @@ package com.agromate.app
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.graphics.Color
+import com.agromate.app.navigation.AppNavigation
 
 @Composable
 fun App() {
-    MaterialTheme {
+    MaterialTheme(
+        colorScheme = androidx.compose.material3.lightColorScheme(
+            primary = Color(0xFF5CBB9A),
+            secondary = Color(0xFF2ECC71),
+            background = Color(0xFFF5F5F5),
+        )
+    ) {
         Surface {
-            Text(text = "Agromate Mobile App")
+            AppNavigation()
         }
     }
-}
-
-@Preview
-@Composable
-private fun AppPreview() {
-    App()
 }
