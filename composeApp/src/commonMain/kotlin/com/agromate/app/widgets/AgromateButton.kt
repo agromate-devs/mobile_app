@@ -2,7 +2,10 @@ package com.agromate.app.widgets
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Water
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,8 +22,8 @@ fun AgromateButton(
     modifier: Modifier = Modifier.fillMaxWidth(),
 ) {
     val iconVector = when (icon) {
-        "water" -> Icons.Default.Star // placeholder
-        "water_drop" -> Icons.Default.Star
+        "water" -> Icons.Default.Water
+        "water_drop" -> Icons.Default.Water
         "edit" -> Icons.Default.Edit
         "delete" -> Icons.Default.Delete
         else -> Icons.Default.Star

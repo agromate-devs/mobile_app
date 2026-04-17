@@ -1,7 +1,7 @@
 package com.agromate.app.views.register
 
 import com.agromate.app.utils.Config
-import com.agromate.app.utils.HttpClientFactory
+import com.agromate.app.utils.createHttpClient
 import com.agromate.app.utils.hashPassword
 import io.ktor.client.call.body
 import io.ktor.client.request.post
@@ -14,7 +14,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 
 class RegisterRepository {
-    private val client = HttpClientFactory.createHttpClient()
+    private val client = createHttpClient()
 
     suspend fun register(email: String, username: String, password: String): String {
         return try {

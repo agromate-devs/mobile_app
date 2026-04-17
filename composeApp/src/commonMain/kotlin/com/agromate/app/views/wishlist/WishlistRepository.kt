@@ -2,7 +2,7 @@ package com.agromate.app.views.wishlist
 
 import com.agromate.app.models.Plant
 import com.agromate.app.utils.Config
-import com.agromate.app.utils.HttpClientFactory
+import com.agromate.app.utils.createHttpClient
 import com.agromate.app.utils.TokenStorage
 import io.ktor.client.call.body
 import io.ktor.client.request.delete
@@ -15,7 +15,7 @@ import com.agromate.app.views.search.toAny
 import com.agromate.app.views.search.toAnyMap
 
 class WishlistRepository {
-    private val client = HttpClientFactory.createHttpClient()
+    private val client = createHttpClient()
 
     suspend fun getWishlist(): List<Plant> {
         val token = TokenStorage.getToken() ?: return emptyList()

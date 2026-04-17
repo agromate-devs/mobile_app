@@ -1,7 +1,7 @@
 package com.agromate.app.views.login
 
 import com.agromate.app.utils.Config
-import com.agromate.app.utils.HttpClientFactory
+import com.agromate.app.utils.createHttpClient
 import com.agromate.app.utils.hashPassword
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -10,7 +10,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
 
 class LoginRepository {
-    private val client = HttpClientFactory.createHttpClient()
+    private val client = createHttpClient()
 
     suspend fun login(username: String, password: String): String {
         return try {

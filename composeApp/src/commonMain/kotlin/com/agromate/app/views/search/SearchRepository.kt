@@ -2,7 +2,7 @@ package com.agromate.app.views.search
 
 import com.agromate.app.models.Plant
 import com.agromate.app.utils.Config
-import com.agromate.app.utils.HttpClientFactory
+import com.agromate.app.utils.createHttpClient
 import com.agromate.app.utils.TokenStorage
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -11,7 +11,7 @@ import io.ktor.http.HttpHeaders
 import kotlinx.serialization.json.*
 
 class SearchRepository {
-    private val client = HttpClientFactory.createHttpClient()
+    private val client = createHttpClient()
 
     suspend fun getPlants(): List<Plant> {
         val token = TokenStorage.getToken() ?: return emptyList()

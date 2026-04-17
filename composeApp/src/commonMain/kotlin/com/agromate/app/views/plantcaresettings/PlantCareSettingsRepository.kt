@@ -2,7 +2,7 @@ package com.agromate.app.views.plantcaresettings
 
 import com.agromate.app.models.PlantDetails
 import com.agromate.app.utils.Config
-import com.agromate.app.utils.HttpClientFactory
+import com.agromate.app.utils.createHttpClient
 import com.agromate.app.utils.TokenStorage
 import io.ktor.client.call.body
 import io.ktor.client.request.header
@@ -15,7 +15,7 @@ import io.ktor.http.contentType
 import kotlinx.serialization.json.*
 
 class PlantCareSettingsRepository {
-    private val client = HttpClientFactory.createHttpClient()
+    private val client = createHttpClient()
 
     suspend fun registerAgrosmart(
         macAddress: String,

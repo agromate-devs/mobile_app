@@ -54,9 +54,11 @@ kotlin {
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.multiplatform.settings)
+            implementation(libs.multiplatform.settings.no.arg)
             implementation(libs.kotlincrypto.sha2)
             implementation(libs.coil3.compose)
             implementation(libs.coil3.network.ktor3)
+            implementation(compose.materialIconsExtended)
         }
 
         androidMain.dependencies {

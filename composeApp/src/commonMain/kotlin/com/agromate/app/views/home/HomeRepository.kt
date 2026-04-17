@@ -2,7 +2,7 @@ package com.agromate.app.views.home
 
 import com.agromate.app.models.OwnedAgrosmart
 import com.agromate.app.utils.Config
-import com.agromate.app.utils.HttpClientFactory
+import com.agromate.app.utils.createHttpClient
 import com.agromate.app.utils.TokenStorage
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -12,7 +12,7 @@ import io.ktor.http.HttpHeaders
 import kotlinx.serialization.json.*
 
 class HomeRepository {
-    private val client = HttpClientFactory.createHttpClient()
+    private val client = createHttpClient()
 
     suspend fun getAgrosmarts(): List<OwnedAgrosmart> {
         val token = TokenStorage.getToken() ?: return emptyList()

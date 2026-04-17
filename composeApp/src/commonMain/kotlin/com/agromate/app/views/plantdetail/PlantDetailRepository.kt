@@ -1,7 +1,7 @@
 package com.agromate.app.views.plantdetail
 
 import com.agromate.app.utils.Config
-import com.agromate.app.utils.HttpClientFactory
+import com.agromate.app.utils.createHttpClient
 import com.agromate.app.utils.TokenStorage
 import io.ktor.client.request.header
 import io.ktor.client.request.post
@@ -14,7 +14,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 class PlantDetailRepository {
-    private val client = HttpClientFactory.createHttpClient()
+    private val client = createHttpClient()
 
     suspend fun addToWishlist(plantId: Int): Int? {
         val token = TokenStorage.getToken() ?: throw Exception("Not authenticated")

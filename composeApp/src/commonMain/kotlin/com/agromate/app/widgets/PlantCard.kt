@@ -3,7 +3,7 @@ package com.agromate.app.widgets
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -40,7 +40,7 @@ fun PlantSearchCard(plant: Plant, onClick: () -> Unit) {
                 Row {
                     repeat(5) { index ->
                         Icon(
-                            imageVector = if (index < plant.difficultyLevel) Icons.Filled.Star else Icons.Outlined.StarOutline,
+                            imageVector = if (index < plant.difficultyLevel) Icons.Filled.Star else Icons.Outlined.StarBorder,
                             contentDescription = null,
                             tint = if (index < plant.difficultyLevel) Color(0xFFFFC107) else Color.Gray,
                             modifier = Modifier.size(26.dp),
