@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "839276467693",
+    "project_id": "agromate-86fbf",
+    "storage_bucket": "agromate-86fbf.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:839276467693:android:18f7b093b59667730ec3e4",
+        "android_client_info": {
+          "package_name": "com.agromate.agromate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCU-jH0IM5bqvQr9sIkBBhtAxMlLVQPT00"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
