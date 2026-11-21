@@ -117,11 +117,11 @@ class _WebcamViewerViewState extends State<WebcamViewerView> {
             if (snapshot.connectionState == ConnectionState.done) {
               return PopScope(
                 canPop: true,
-                onPopInvokedWithResult: (didPop, result) {
+                onPopInvokedWithResult: (didPop, result) async {
                   debugPrint(
                     "onPopInvokedWithResult: didPop=$didPop, result=$result",
                   );
-                  _viewModel.dispose();
+                  await _viewModel.dispose();
                 },
                 child: Scaffold(
                   appBar: AppBar(title: const Text('Webcam Viewer')),

@@ -250,10 +250,10 @@ class WebcamViewerViewModel {
     await renderer.initialize();
   }
 
-  void dispose() {
+  Future<void> dispose() async {
     _mqttClient.disconnect();
     if (_peerConnection != null) {
-      _peerConnection!.close();
+      await _peerConnection!.close();
     }
   }
 
