@@ -1,10 +1,9 @@
 # Agromate mobile app
 
 The mobile app of [Agromate](https://agromate-devs.github.io/website/), the open source smart greenhouse. It's the only
-way to pair an [Agrosmart](https://github.com/agromate-devs/agrosmart), choose what it grows and control it remotely.
+way to control an [Agrosmart](https://github.com/agromate-devs/agrosmart) and pair it to an account.
 
-Built with **Flutter** and **MobX**, for Android and iOS. It talks to the
-[Agromate server](https://github.com/agromate-devs/server) over REST.
+Built with **Flutter** and **MobX**. It talks to the [Agromate server](https://github.com/agromate-devs/server) over REST.
 
 📖 **Documentation:** <https://agromate-devs.github.io/website/docs>
 
@@ -80,16 +79,15 @@ lib/
 ├── main.dart
 ├── views/
 │   └── <Screen>/
-│       ├── <screen>_view.dart         # widgets
-│       ├── <screen>_view_model.dart   # state and logic
+│       ├── <screen>_view.dart         # View of the page and state
+│       ├── <screen>_view_model.dart   # Logic of the view
 │       ├── <screen>_repository.dart   # calls to the server
-│       ├── <screen>_model.dart        # MobX store (generates *.g.dart)
+│       ├── <screen>_model.dart        # MobX store
 │       └── widgets/                   # widgets used only by this screen
 ├── widgets/               # widgets shared between screens
 ├── models/                # data classes (Plant, OwnedAgrosmart, Webcam, ...)
 ├── mqtt_client/           # MQTT client, native and web implementations
 └── utils/                 # authenticated HTTP client, base repository, validation, dialogs
-test/                      # tests, same layout as lib/
 ```
 
 ## Checks
