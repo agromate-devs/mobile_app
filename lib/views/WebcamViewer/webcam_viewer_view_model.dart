@@ -262,4 +262,12 @@ class WebcamViewerViewModel {
   void setPassword(String newPassword) {
     _model.setPassword(newPassword);
   }
+
+  bool get isPasswordVisible => _model.isPasswordVisible;
+
+  bool get hasPasswordInput => _model.hasPasswordInput;
+
+  void togglePasswordVisibility() {
+    _model.togglePasswordVisibility();
+  }
 }

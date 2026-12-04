@@ -1,5 +1,6 @@
 import 'package:agromate/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 
@@ -60,16 +61,32 @@ class _WebcamViewerViewState extends State<WebcamViewerView> {
                 enabled: false,
               ),
               const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(
-                  labelText: 'Password',
-                  border: OutlineInputBorder(),
+              Observer(
+                builder: (_) => TextFormField(
+                  decoration: InputDecoration(
+                    labelText: 'Password',
+                    border: const OutlineInputBorder(),
+                    suffixIcon: !_viewModel.hasPasswordInput
+                        ? null
+                        : IconButton(
+                            iconSize: 20,
+                            icon: Icon(
+                              _viewModel.isPasswordVisible
+                                  ? Icons.visibility_off
+                                  : Icons.visibility,
+                            ),
+                            tooltip: _viewModel.isPasswordVisible
+                                ? 'Hide password'
+                                : 'Show password',
+                            onPressed: _viewModel.togglePasswordVisibility,
+                          ),
+                  ),
+                  obscureText: !_viewModel.isPasswordVisible,
+                  onChanged: _viewModel.setPassword,
+                  validator: (value) {
+                    return isValidStringValidator(value);
+                  },
                 ),
-                obscureText: true,
-                onChanged: _viewModel.setPassword,
-                validator: (value) {
-                  return isValidStringValidator(value);
-                },
               ),
             ],
           ),
