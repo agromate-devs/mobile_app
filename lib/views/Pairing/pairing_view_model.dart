@@ -74,6 +74,8 @@ class PairingViewModel {
       debugPrint("WiFi Name: $wifiName");
 
       if (wifiName != null && wifiBSSID != null) {
+        final formKey = GlobalKey<FormState>();
+
         showCustomAlert(
           context,
           title: "Confirm WiFi",
@@ -86,7 +88,8 @@ class PairingViewModel {
                 ),
                 const SizedBox(height: 16),
                 Form(
-                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  key: formKey,
+                  autovalidateMode: AutovalidateMode.onUnfocus,
                   child: TextFormField(
                     decoration: const InputDecoration(
                       labelText: 'Password',
@@ -117,6 +120,7 @@ class PairingViewModel {
                   "You must give WiFi password to pair the Agrosmart device.",
             );
           },
+          canProceed: () => formKey.currentState?.validate() ?? false,
           onProceed: () async {
             if (!isValidString(pairingModel.password) ||
                 pairingModel.password.length < 8) {

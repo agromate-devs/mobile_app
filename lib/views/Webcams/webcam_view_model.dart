@@ -54,6 +54,7 @@ class WebcamViewModel {
       title: "Add Webcam",
       content: Form(
         key: formKey,
+        autovalidateMode: AutovalidateMode.onUnfocus,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -84,6 +85,9 @@ class WebcamViewModel {
                 if (!isValidString(value)) {
                   return "Please enter the webcam username";
                 }
+                if (!webcamModel.isValidWebcamId(value!.trim())) {
+                  return "Invalid username";
+                }
                 return null;
               },
             ),
@@ -108,9 +112,13 @@ class WebcamViewModel {
           ],
         ),
       ),
+      canProceed: () => formKey.currentState?.validate() ?? false,
       onProceed: () async {
+        final id = idController.text.trim();
+        if (!webcamModel.isValidWebcamId(id)) return;
+
         final success = await _addWebcam(
-          idController.text.trim(),
+          id,
           nameController.text.trim(),
           passwordController.text,
         );

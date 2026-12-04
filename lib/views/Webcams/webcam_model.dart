@@ -6,6 +6,9 @@ part 'webcam_model.g.dart';
 class WebcamModel = _WebcamModel with _$WebcamModel;
 
 abstract class _WebcamModel with Store {
+  /// Same regex used by agromate_server on POST /webcam.
+  static final RegExp _webcamIdRegex = RegExp(r'^cam_[a-z0-9]{8}$');
+
   @observable
   List<Webcam> webcams = <Webcam>[];
 
@@ -28,4 +31,7 @@ abstract class _WebcamModel with Store {
   void clearWebcams() {
     webcams = <Webcam>[];
   }
+
+  /// Returns true if [id] is a valid webcam ID(cam_*).
+  bool isValidWebcamId(String id) => _webcamIdRegex.hasMatch(id);
 }

@@ -69,9 +69,12 @@ Future<void> showAlert(
 /// - [content]: Widget displayed as the dialog content.
 /// - [confirmText]: Label for the confirm button (default: 'Ok').
 /// - [cancelText]: Label for the cancel button (default: 'Cancel').
+/// - [canProceed]: Optional check run when the user confirms. If it returns false the dialog stays open
+///   and [onProceed] is not called (e.g. to show form validation errors).
 Future<void> showCustomAlert(
   BuildContext context, {
   VoidCallback? onProceed,
+  bool Function()? canProceed,
   VoidCallback? onCancel,
   required String title,
   required Widget content,
@@ -103,6 +106,7 @@ Future<void> showCustomAlert(
           if (confirmText != "")
             TextButton(
               onPressed: () {
+                if (canProceed != null && !canProceed()) return;
                 Navigator.of(dialogContext).pop();
                 onProceed?.call();
               },

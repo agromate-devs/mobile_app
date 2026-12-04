@@ -80,7 +80,7 @@ class AgrosmartDetailViewModel {
       title: "Start $action",
       content: Form(
         key: formKey,
-        autovalidateMode: AutovalidateMode.onUserInteraction,
+        autovalidateMode: AutovalidateMode.onUnfocus,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -107,13 +107,9 @@ class AgrosmartDetailViewModel {
       ),
       confirmText: "Start",
       cancelText: "Cancel",
+      canProceed: () => formKey.currentState?.validate() ?? false,
       onProceed: () async {
-        // The dialog is already closed here, so re-check the value before sending it
-        final error = durationValidator("$_actionDuration");
-        if (error != null) {
-          showAlert(context, title: "Invalid value", message: error);
-          return;
-        }
+        if (durationValidator("$_actionDuration") != null) return;
 
         bool success;
 
@@ -215,10 +211,13 @@ class AgrosmartDetailViewModel {
   }
 
   Future<void> changeAlias(BuildContext context) async {
+    final formKey = GlobalKey<FormState>();
+
     await showCustomAlert(
       context,
       title: "Change Alias",
       content: Form(
+        key: formKey,
         autovalidateMode: AutovalidateMode.onUnfocus,
         child: TextFormField(
           decoration: const InputDecoration(
@@ -241,16 +240,9 @@ class AgrosmartDetailViewModel {
       ),
       confirmText: "Change",
       cancelText: "Cancel",
+      canProceed: () => formKey.currentState?.validate() ?? false,
       onProceed: () async {
-        if (_model.alias.isEmpty || _model.alias.length > 10) {
-          await showAlert(
-            context,
-            title: "Invalid Alias",
-            message:
-                "Invalid alias. Please enter a non-empty alias up to 10 characters long.",
-          );
-          return;
-        }
+        if (_model.alias.isEmpty || _model.alias.length > 10) return;
 
         final success = await _repository.changeAlias(
           _model.macAddress,

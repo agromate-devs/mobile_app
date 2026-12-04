@@ -14,61 +14,61 @@ class SettingsViewModel {
 
   Future<void> changeUsername(BuildContext context) async {
     final controller = TextEditingController();
+    final formKey = GlobalKey<FormState>();
 
     await showCustomAlert(
       context,
       title: 'Change username',
       confirmText: 'Confirm',
       cancelText: 'Cancel',
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextFormField(
-            decoration: const InputDecoration(
-              labelText: 'New username',
-              border: OutlineInputBorder(),
+      content: Form(
+        key: formKey,
+        autovalidateMode: AutovalidateMode.onUnfocus,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              decoration: const InputDecoration(
+                labelText: 'New username',
+                border: OutlineInputBorder(),
+              ),
+              keyboardType: TextInputType.name,
+              onChanged: (value) {
+                settingsPageModel.username = value;
+              },
+              validator: (value) {
+                return isValidStringValidator(value);
+              },
             ),
-            keyboardType: TextInputType.name,
-            onChanged: (value) {
-              settingsPageModel.username = value;
-            },
-            validator: (value) {
-              return isValidStringValidator(value);
-            },
-          ),
-          const SizedBox(height: 12),
-          TextFormField(
-            decoration: const InputDecoration(
-              labelText: 'New username confirmation',
-              border: OutlineInputBorder(),
+            const SizedBox(height: 12),
+            TextFormField(
+              decoration: const InputDecoration(
+                labelText: 'New username confirmation',
+                border: OutlineInputBorder(),
+              ),
+              keyboardType: TextInputType.name,
+              onChanged: (value) {
+                settingsPageModel.usernameConfirm = value;
+              },
+              validator: (value) {
+                final result = isValidStringValidator(value);
+                if (result != null) {
+                  return result;
+                }
+                if (settingsPageModel.username !=
+                    settingsPageModel.usernameConfirm) {
+                  return "Username confirmation does not match";
+                }
+                return null;
+              },
             ),
-            keyboardType: TextInputType.name,
-            onChanged: (value) {
-              settingsPageModel.usernameConfirm = value;
-            },
-            validator: (value) {
-              final result = isValidStringValidator(value);
-              if (result != null) {
-                return result;
-              }
-              if (settingsPageModel.username !=
-                  settingsPageModel.usernameConfirm) {
-                return "Username confirmation does not match";
-              }
-              return null;
-            },
-          ),
-        ],
+          ],
+        ),
       ),
+      canProceed: () => formKey.currentState?.validate() ?? false,
       onProceed: () {
         if ((settingsPageModel.username != settingsPageModel.usernameConfirm) ||
             !isValidString(settingsPageModel.username)) {
-          showAlert(
-            context,
-            title: "Invalid username",
-            message:
-                "Please make sure the username is valid and the confirmation matches.",
-          );
           return;
         }
         settingsBaseRepository.updateProfileUsername(
@@ -82,65 +82,65 @@ class SettingsViewModel {
 
   Future<void> changePassword(BuildContext context) async {
     final controller = TextEditingController();
+    final formKey = GlobalKey<FormState>();
 
     await showCustomAlert(
       context,
       title: 'Change password',
       confirmText: 'Confirm',
       cancelText: 'Cancel',
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          TextFormField(
-            decoration: const InputDecoration(
-              labelText: 'New password',
-              border: OutlineInputBorder(),
+      content: Form(
+        key: formKey,
+        autovalidateMode: AutovalidateMode.onUnfocus,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              decoration: const InputDecoration(
+                labelText: 'New password',
+                border: OutlineInputBorder(),
+              ),
+              keyboardType: TextInputType.name,
+              onChanged: (value) {
+                settingsPageModel.password = value;
+              },
+              validator: (value) {
+                var result = isValidPasswordValidator(value);
+                if (result != null) {
+                  return result;
+                }
+                return null;
+              },
             ),
-            keyboardType: TextInputType.name,
-            onChanged: (value) {
-              settingsPageModel.password = value;
-            },
-            validator: (value) {
-              var result = isValidPasswordValidator(value);
-              if (result != null) {
-                return result;
-              }
-              return null;
-            },
-          ),
-          const SizedBox(height: 12),
-          TextFormField(
-            decoration: const InputDecoration(
-              labelText: 'New password confirmation',
-              border: OutlineInputBorder(),
+            const SizedBox(height: 12),
+            TextFormField(
+              decoration: const InputDecoration(
+                labelText: 'New password confirmation',
+                border: OutlineInputBorder(),
+              ),
+              keyboardType: TextInputType.name,
+              onChanged: (value) {
+                settingsPageModel.passwordConfirm = value;
+              },
+              validator: (value) {
+                var result = isValidStringValidator(value);
+                if (result != null) {
+                  return result;
+                }
+                if (settingsPageModel.password !=
+                    settingsPageModel.passwordConfirm) {
+                  return "Password confirmation does not match";
+                }
+                return null;
+              },
             ),
-            keyboardType: TextInputType.name,
-            onChanged: (value) {
-              settingsPageModel.passwordConfirm = value;
-            },
-            validator: (value) {
-              var result = isValidStringValidator(value);
-              if (result != null) {
-                return result;
-              }
-              if (settingsPageModel.password !=
-                  settingsPageModel.passwordConfirm) {
-                return "Password confirmation does not match";
-              }
-              return null;
-            },
-          ),
-        ],
+          ],
+        ),
       ),
+      canProceed: () => formKey.currentState?.validate() ?? false,
       onProceed: () {
         if ((settingsPageModel.password != settingsPageModel.passwordConfirm) ||
             isValidPasswordValidator(settingsPageModel.password) != null) {
-          showAlert(
-            context,
-            title: "Invalid password",
-            message:
-                "Please make sure the password is valid and the confirmation matches.",
-          );
           return;
         }
         settingsBaseRepository.updateProfilePassword(

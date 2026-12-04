@@ -40,6 +40,7 @@ class _WebcamViewerViewState extends State<WebcamViewerView> {
 
   Future<void> _showPasswordDialog() async {
     final username = getUsername(context);
+    final formKey = GlobalKey<FormState>();
 
     showCustomAlert(
       context,
@@ -47,6 +48,7 @@ class _WebcamViewerViewState extends State<WebcamViewerView> {
       content: SizedBox(
         height: 135,
         child: Form(
+          key: formKey,
           autovalidateMode: AutovalidateMode.onUnfocus,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -92,7 +94,10 @@ class _WebcamViewerViewState extends State<WebcamViewerView> {
           ),
         ),
       ),
+      canProceed: () => formKey.currentState?.validate() ?? false,
       onProceed: () {
+        if (!isValidString(_viewModel.password)) return;
+
         _initFuture.value = _viewModel.initialize(
           widget.webcamID,
           _renderer,
