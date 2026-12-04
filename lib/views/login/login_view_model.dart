@@ -19,15 +19,22 @@ class LoginViewModel {
   String get username => loginModel.username ?? '';
 
   Future<void> login(BuildContext context) async {
-    if (loginModel.username == null || loginModel.password == null) {
+    String? username = loginModel.username;
+    String? password = loginModel.password;
+
+    if (username == null || password == null) {
+      return;
+    }
+
+    if(username.isEmpty || password.isEmpty) {
       return;
     }
 
     dynamic loginResponse;
     try {
       loginResponse = await loginRepository.login(
-        loginModel.username!,
-        loginModel.password!,
+        username,
+        password,
       );
     } catch (ex) {
       if (!context.mounted) return;
@@ -58,7 +65,7 @@ class LoginViewModel {
 
     final jwtValue = parsedPayload["jwt"];
     final profileImage = parsedPayload["profileImage"];
-    debugPrint("Received token: $tokenValue");
+    //debugPrint("Received token: $tokenValue");
     //debugPrint("Received profile image: $profileImage");
 
     // Save for persistence across app restarts
