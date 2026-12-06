@@ -5,13 +5,14 @@ import 'user_permissions_repository.dart';
 
 final _repo = UserPermissionsRepository();
 
-// Download the latest permissions from the backend. On failure the current
-// ones are kept
+// Download the latest permissions and roles from the backend. On failure the
+// current ones are kept
 Future<void> fetchUserPermissions() async {
-  final values = await _repo.getPermissions();
-  if (values == null) return;
+  final result = await _repo.getPermissions();
+  if (result == null) return;
   GetIt.instance<UserPermissions>().setPermissions(
-    Permission.fromValues(values),
+    Permission.fromValues(result.permissions),
+    result.roles.cast<String>(),
   );
 }
 

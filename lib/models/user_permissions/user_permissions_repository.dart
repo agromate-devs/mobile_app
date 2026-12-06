@@ -10,8 +10,10 @@ import 'user_permissions.dart';
 class UserPermissionsRepository extends BaseRepository {
   static const path = '/user/permissions';
 
-  /// Permission names of the logged user, or null if the request failed.
-  Future<List<dynamic>?> getPermissions() async {
+  /// Permission and role names of the logged user, or null if the request
+  /// failed.
+  Future<({List<dynamic> permissions, List<dynamic> roles})?>
+  getPermissions() async {
     final apiUrl = dotenv.env['API_URL'];
     if (apiUrl == null) {
       throw Exception("API_URL is not defined in .env file");
@@ -23,9 +25,14 @@ class UserPermissionsRepository extends BaseRepository {
         headers: {"Authorization": "Bearer ${getToken()}"},
       );
       // Server older than RBAC: the route doesn't exist and every user can
-      // do everything, so all the permissions are granted
+      // do everything, so all the permissions are granted (there are no roles)
       if (response.statusCode == 404) {
-        return [for (final permission in Permission.values) permission.value];
+        return (
+          permissions: [
+            for (final permission in Permission.values) permission.value,
+          ],
+          roles: <dynamic>[],
+        );
       }
       if (response.statusCode != 200) {
         debugPrint(
@@ -33,7 +40,12 @@ class UserPermissionsRepository extends BaseRepository {
         );
         return null;
       }
-      return jsonDecode(response.body)['data']['permissions'] as List<dynamic>;
+      final data = jsonDecode(response.body)['data'];
+      return (
+        permissions: data['permissions'] as List<dynamic>,
+        // Missing on servers before the administration section
+        roles: (data['roles'] as List<dynamic>?) ?? <dynamic>[],
+      );
     } catch (e) {
       debugPrint('getPermissions failed: $e');
       return null;
