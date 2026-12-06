@@ -55,7 +55,7 @@ abstract class _UserPermissions with Store {
   @observable
   ObservableSet<Permission> _permissions = ObservableSet<Permission>();
 
-  // False until the permissions are loaded from the cache or the backend
+  // False until the permissions are downloaded from the backend
   @observable
   bool _loaded = false;
 

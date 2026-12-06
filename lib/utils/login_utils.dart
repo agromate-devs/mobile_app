@@ -62,10 +62,11 @@ Future<bool> checkLogin(
         instanceName: "jwtToken",
       );
 
-      // Not awaited: the pages show a placeholder until it's downloaded
-      fetchProfileImage();
       // Awaited so the pages already show only what the user can do
       await fetchUserPermissions();
+      // After the permissions, it needs userRead. Not awaited: the pages show
+      // a placeholder until it's downloaded
+      fetchProfileImage();
       return true;
     } else {
       if (!context.mounted) return false;

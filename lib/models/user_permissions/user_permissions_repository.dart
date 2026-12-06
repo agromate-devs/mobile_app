@@ -5,6 +5,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import '../../utils.dart';
 import '../../utils/base_repository.dart';
+import 'user_permissions.dart';
 
 class UserPermissionsRepository extends BaseRepository {
   static const path = '/user/permissions';
@@ -21,6 +22,11 @@ class UserPermissionsRepository extends BaseRepository {
         Uri.parse('$apiUrl$path'),
         headers: {"Authorization": "Bearer ${getToken()}"},
       );
+      // Server older than RBAC: the route doesn't exist and every user can
+      // do everything, so all the permissions are granted
+      if (response.statusCode == 404) {
+        return [for (final permission in Permission.values) permission.value];
+      }
       if (response.statusCode != 200) {
         debugPrint(
           'Error fetching permissions: ${response.statusCode} - ${response.body}',

@@ -1,6 +1,7 @@
 import 'package:agromate/models/agrosmart_metrics.dart';
 import 'package:agromate/models/app_caches.dart';
 import 'package:agromate/models/owned_agrosmart.dart';
+import 'package:agromate/models/user_permissions/user_permissions.dart';
 import 'package:agromate/views/AgrosmartDetail/agrosmart_detail_repository.dart';
 import 'package:agromate/views/SystemInfo/agrosmart_system_info_view.dart';
 import 'package:flutter/material.dart';
@@ -32,6 +33,9 @@ class AgrosmartDetailViewModel {
   }
 
   Future<List<AgrosmartMetric>> loadMetricsHistory(BuildContext context) async {
+    // The charts are hidden, but this runs when the page is built
+    if (!hasPermission(Permission.agrosmartMetricsRead)) return [];
+
     final List<dynamic>? data;
     try {
       data = await _repository.getAgrosmartMetrics(_model.macAddress);

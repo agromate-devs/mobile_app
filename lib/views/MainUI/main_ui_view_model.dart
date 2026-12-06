@@ -1,7 +1,11 @@
+import 'package:agromate/models/user_permissions/user_permissions.dart';
 import 'package:agromate/views/Search/search_view.dart';
 import 'package:agromate/views/Webcams/webcam_view.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
+
+import '../../widgets/no_permission_view.dart';
+import '../../widgets/permission_gate.dart';
 
 import '../Home/home_view.dart';
 import '../Profile/profile_view.dart';
@@ -17,14 +21,22 @@ class MainUIViewModel {
   final Connectivity _connectivity = Connectivity();
   final MainUIRepository _mainUIRepository = MainUIRepository();
 
-  // Flutter skips rebuilding of const widget
+  // Flutter skips rebuilding of const widget.
+  // Without the read permission a page isn't built at all, so it doesn't
+  // send requests that the backend would reject
   late final List<Widget> _pages = <Widget>[
-    const HomeView(),
-    WebcamView(),
-    const SearchView(),
-    const WishListView(),
-    ProfileView(),
+    _gate(Permission.agrosmartRead, const HomeView()),
+    _gate(Permission.webcamRead, WebcamView()),
+    _gate(Permission.plantRead, const SearchView()),
+    _gate(Permission.wishlistRead, const WishListView()),
+    _gate(Permission.userRead, ProfileView()),
   ];
+
+  static Widget _gate(Permission permission, Widget page) => PermissionGate(
+    permission: permission,
+    fallback: const NoPermissionView(),
+    child: page,
+  );
 
   MainUIViewModel({int? initialIndex}) {
     setCurrentIndex(initialIndex ?? 0);

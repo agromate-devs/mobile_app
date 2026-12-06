@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:agromate/models/app_caches.dart';
 import 'package:agromate/models/owned_agrosmart.dart';
+import 'package:agromate/models/user_permissions/user_permissions.dart';
 import 'package:agromate/models/profile_image/profile_image.dart';
 import 'package:agromate/views/AgrosmartDetail/agrosmart_detail_repository.dart';
 import 'package:agromate/views/Home/home_model.dart';
@@ -76,6 +77,10 @@ class HomeViewModel {
   final _reloadingNotOwned = Lock();
 
   Future<dynamic> getMetricsForAgrosmart(String macAddress) async {
+    // Not requested at all: the 403 would be taken for an agrosmart not owned
+    // anymore and the list would be reloaded at every rebuild
+    if (!hasPermission(Permission.agrosmartMetricsRead)) return null;
+
     try {
       return await _trackLoading(() => _metricsCache.get(macAddress));
     } on AgrosmartNotOwnedException {

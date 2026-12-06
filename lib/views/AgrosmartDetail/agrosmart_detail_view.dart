@@ -1,6 +1,8 @@
 import 'package:agromate/models/owned_agrosmart.dart';
+import 'package:agromate/models/user_permissions/user_permissions.dart';
 import 'package:agromate/utils.dart';
 import 'package:agromate/views/AgrosmartDetail/agrosmart_detail_view_model.dart';
+import 'package:agromate/widgets/permission_gate.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -58,10 +60,17 @@ class AgrosmartDetailView extends StatelessWidget {
                     const SizedBox(height: verticalSpacing),
                     LatestDetection(detection: latestDetection),
                     const SizedBox(height: verticalSpacing),
-                    MetricCharts(
-                      metricsHistory: _viewModel.loadMetricsHistory(context),
+                    PermissionGate(
+                      permission: Permission.agrosmartMetricsRead,
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: verticalSpacing),
+                        child: MetricCharts(
+                          metricsHistory: _viewModel.loadMetricsHistory(
+                            context,
+                          ),
+                        ),
+                      ),
                     ),
-                    const SizedBox(height: verticalSpacing),
                     ActionButtons(
                       onHydrate: () =>
                           _viewModel.controlAgrosmart(true, context),
@@ -73,7 +82,6 @@ class AgrosmartDetailView extends StatelessWidget {
                       onSystemInfo: () async =>
                           _viewModel.showSystemInfo(context),
                     ),
-                    const SizedBox(height: verticalSpacing),
                   ],
                 ),
               ),

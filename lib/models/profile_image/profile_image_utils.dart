@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 
+import '../user_permissions/user_permissions.dart';
+import '../user_permissions/user_permissions_utils.dart';
 import 'profile_image.dart';
 import '../../views/Profile/profile_repository.dart';
 
@@ -15,8 +17,14 @@ Future<void> setProfileImage(String? image) async {
   );
 }
 
-// Download the latest profile image from the backend
+// Download the latest profile image from the backend. Without the permission
+// to read the user the default image is used
 Future<void> fetchProfileImage() async {
+  if (!hasPermission(Permission.userRead)) {
+    await setProfileImage(null);
+    return;
+  }
+
   try {
     final profile = await ProfileRepository().refreshProfile();
     if (profile == null) return;

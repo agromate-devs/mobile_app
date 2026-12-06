@@ -18,3 +18,8 @@ Future<void> fetchUserPermissions() async {
 void clearUserPermissions() {
   GetIt.instance<UserPermissions>().clear();
 }
+
+// For the checks outside the widgets (view models, utils). Inside an Observer
+// the result is still tracked
+bool hasPermission(Permission permission) =>
+    GetIt.instance<UserPermissions>().can(permission);

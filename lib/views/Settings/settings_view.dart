@@ -1,5 +1,7 @@
+import 'package:agromate/models/user_permissions/user_permissions.dart';
 import 'package:agromate/utils.dart';
 import 'package:agromate/views/Settings/settings_view_model.dart';
+import 'package:agromate/widgets/permission_gate.dart';
 import 'package:flutter/material.dart';
 
 class SettingsView extends StatelessWidget {
@@ -14,22 +16,29 @@ class SettingsView extends StatelessWidget {
       appBar: AppBar(title: const Text("Settings")),
       body: ListView(
         children: [
-          ListTile(
-            leading: const Icon(Icons.person_outline),
-            title: const Text("Change username"),
-            onTap: () {
-              viewModel.changeUsername(context);
-            },
+          PermissionGate(
+            permission: Permission.userUpdate,
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.person_outline),
+                  title: const Text("Change username"),
+                  onTap: () {
+                    viewModel.changeUsername(context);
+                  },
+                ),
+                const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.key_outlined),
+                  title: const Text("Change password"),
+                  onTap: () {
+                    viewModel.changePassword(context);
+                  },
+                ),
+                const Divider(),
+              ],
+            ),
           ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.key_outlined),
-            title: const Text("Change password"),
-            onTap: () {
-              viewModel.changePassword(context);
-            },
-          ),
-          const Divider(),
           ListTile(
             leading: const Icon(Icons.language_outlined),
             title: const Text("Set language"),
@@ -53,13 +62,20 @@ class SettingsView extends StatelessWidget {
               );
             },
           ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.delete_outline_rounded),
-            title: const Text("Delete account"),
-            onTap: () {
-              viewModel.deleteAccount(context);
-            },
+          PermissionGate(
+            permission: Permission.userDelete,
+            child: Column(
+              children: [
+                const Divider(),
+                ListTile(
+                  leading: const Icon(Icons.delete_outline_rounded),
+                  title: const Text("Delete account"),
+                  onTap: () {
+                    viewModel.deleteAccount(context);
+                  },
+                ),
+              ],
+            ),
           ),
         ],
       ),

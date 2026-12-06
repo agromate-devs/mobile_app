@@ -79,6 +79,9 @@ class WebcamView extends StatelessWidget {
                   final canDelete = GetIt.instance<UserPermissions>().can(
                     Permission.webcamDelete,
                   );
+                  final canStream = GetIt.instance<UserPermissions>().can(
+                    Permission.webcamStream,
+                  );
 
                   return RefreshIndicator(
                     onRefresh: () => _viewModel.getWebcams(context),
@@ -105,7 +108,10 @@ class WebcamView extends StatelessWidget {
                           onDismissed: (direction) {
                             _viewModel.removeWebcam(webcam);
                           },
-                          child: WebcamListTile(webcam: webcam),
+                          child: WebcamListTile(
+                            webcam: webcam,
+                            canOpen: canStream,
+                          ),
                         );
                       },
                     ),

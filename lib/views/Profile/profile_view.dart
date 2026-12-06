@@ -1,3 +1,4 @@
+import 'package:agromate/models/user_permissions/user_permissions.dart';
 import 'package:agromate/utils.dart';
 import 'package:agromate/views/Profile/profile_view_model.dart';
 import 'package:agromate/views/Profile/widgets/logout_button.dart';
@@ -49,8 +50,12 @@ class ProfileView extends StatelessWidget {
                       builder: (_) {
                         return ProfileImageWidget(
                           profileImage: profilePageViewModel.profileImage,
-                          onTap: () =>
-                              profilePageViewModel.changeProfileImage(context),
+                          // Changing the image updates the user
+                          onTap: hasPermission(Permission.userUpdate)
+                              ? () => profilePageViewModel.changeProfileImage(
+                                  context,
+                                )
+                              : () {},
                         );
                       },
                     ),

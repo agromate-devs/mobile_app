@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:agromate/models/user_permissions/user_permissions.dart';
 import 'package:agromate/utils.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
@@ -52,6 +53,8 @@ Future<void> listenFcmRegistration(BuildContext context) {
       _isListening = true;
       _onRegisteredSubscription = messaging.onRegistered.listen((fid) async {
         _lastFid = fid;
+        // Without the permission the request would only get a 403
+        if (!hasPermission(Permission.fcmInstallationCreate)) return;
         await _fcmInstallationRepository.registerFid(fid);
       }, onError: (e) => debugPrint("Error during FCM registration: $e"));
       await messaging.requestPermission();
@@ -77,6 +80,9 @@ Future<bool> deleteFcmInstallation({bool sendRequest = false}) {
     await _onRegisteredSubscription?.cancel();
     _onRegisteredSubscription = null;
     if (!sendRequest) return true;
+    // Without the permission the request would only get a 403: the logout
+    // goes on anyway
+    if (!hasPermission(Permission.fcmInstallationDelete)) return true;
 
     try {
       await _fcmInstallationRepository.deleteFid(fid);
