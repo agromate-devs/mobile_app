@@ -85,27 +85,32 @@ class _MainUIState extends State<MainUI> {
               bottomNavigationBar: Observer(
                 builder: (_) => BottomNavigationBar(
                   type: BottomNavigationBarType.fixed,
-                  items: const <BottomNavigationBarItem>[
-                    BottomNavigationBarItem(
+                  items: <BottomNavigationBarItem>[
+                    const BottomNavigationBarItem(
                       icon: Icon(Icons.home),
                       label: 'Home',
                     ),
-                    BottomNavigationBarItem(
+                    const BottomNavigationBarItem(
                       icon: Icon(Icons.videocam_rounded),
                       label: 'Webcam',
                     ),
-                    BottomNavigationBarItem(
+                    const BottomNavigationBarItem(
                       icon: Icon(Icons.search),
                       label: 'Search',
                     ),
-                    BottomNavigationBarItem(
+                    const BottomNavigationBarItem(
                       icon: Icon(Icons.favorite),
                       label: 'Favorite',
                     ),
-                    BottomNavigationBarItem(
+                    const BottomNavigationBarItem(
                       icon: Icon(Icons.person),
                       label: 'Profile',
                     ),
+                    if (_mainUIViewModel.isAdmin)
+                      const BottomNavigationBarItem(
+                        icon: Icon(Icons.admin_panel_settings),
+                        label: 'Admin',
+                      ),
                   ],
                   currentIndex: _mainUIViewModel.currentIndex,
                   onTap: _onTabSelected,

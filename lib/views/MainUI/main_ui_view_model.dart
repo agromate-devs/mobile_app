@@ -3,18 +3,23 @@ import 'package:agromate/views/Search/search_view.dart';
 import 'package:agromate/views/Webcams/webcam_view.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:get_it/get_it.dart';
 
 import '../../widgets/no_permission_view.dart';
 import '../../widgets/permission_gate.dart';
 
+import '../Admin/admin_view.dart';
 import '../Home/home_view.dart';
 import '../Profile/profile_view.dart';
 import '../Wishlist/wishlist_view.dart';
 import 'main_ui_model.dart';
 import 'main_ui_repository.dart';
 
-// The order must match the pages and the bottom navigation bar items
-enum MainUIPage { home, webcam, search, wishlist, profile }
+// The order must match the pages and the bottom navigation bar items.
+// admin is the last one: it's shown only to admins, so the indexes of the
+// other pages don't depend on the roles
+enum MainUIPage { home, webcam, search, wishlist, profile, admin }
 
 class MainUIViewModel {
   MainUIModel mainUIModel = MainUIModel();
@@ -30,7 +35,13 @@ class MainUIViewModel {
     _gate(Permission.plantRead, const SearchView()),
     _gate(Permission.wishlistRead, const WishListView()),
     _gate(Permission.userRead, ProfileView()),
+    // Not built without the admin role, so it doesn't send requests that the
+    // backend would reject
+    Observer(builder: (_) => isAdmin ? _adminView : const SizedBox.shrink()),
   ];
+
+  // Created once: the Observer above rebuilds when the roles change
+  late final AdminView _adminView = AdminView();
 
   static Widget _gate(Permission permission, Widget page) => PermissionGate(
     permission: permission,
@@ -75,7 +86,13 @@ class MainUIViewModel {
 
   List<Widget> get pages => _pages;
 
-  int get currentIndex => mainUIModel.currentIndex;
+  bool get isAdmin => GetIt.instance<UserPermissions>().isAdmin;
+
+  // The admin page, if selected, is left when the user isn't an admin anymore
+  int get currentIndex =>
+      mainUIModel.currentIndex == MainUIPage.admin.index && !isAdmin
+      ? MainUIPage.home.index
+      : mainUIModel.currentIndex;
 
   bool? get isConnected => mainUIModel.isConnected;
 

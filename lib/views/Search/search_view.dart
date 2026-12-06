@@ -54,6 +54,7 @@ class SearchViewState extends State<SearchView> {
                 title: "Search new plants to plant!",
                 subTitle: "The adventure begins here.",
                 searchBar: true,
+                searchHint: 'Search For Plants',
                 onSearchChanged: _searchPageViewModel.onSearchChanged,
                 child: const SizedBox.shrink(),
               ),

@@ -7,6 +7,9 @@ class AgromateAppBar extends StatelessWidget {
   final bool searchBar;
   final ValueChanged<String>? onSearchChanged;
 
+  // Placeholder of the search bar, required only when [searchBar] is true
+  final String? searchHint;
+
   const AgromateAppBar({
     super.key,
     required this.title,
@@ -14,7 +17,11 @@ class AgromateAppBar extends StatelessWidget {
     this.child,
     this.searchBar = false,
     this.onSearchChanged,
-  });
+    this.searchHint,
+  }) : assert(
+         !searchBar || searchHint != null,
+         'searchHint is required when searchBar is true',
+       );
 
   @override
   Widget build(BuildContext context) {
@@ -109,12 +116,15 @@ class AgromateAppBar extends StatelessWidget {
                   ),
                   child: TextField(
                     onChanged: onSearchChanged,
-                    decoration: const InputDecoration(
-                      hintText: 'Search For Plants',
-                      hintStyle: TextStyle(color: Colors.grey, fontSize: 16),
-                      prefixIcon: Icon(Icons.search, color: Colors.grey),
+                    decoration: InputDecoration(
+                      hintText: searchHint,
+                      hintStyle: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 16,
+                      ),
+                      prefixIcon: const Icon(Icons.search, color: Colors.grey),
                       border: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(
+                      contentPadding: const EdgeInsets.symmetric(
                         horizontal: 20,
                         vertical: 15,
                       ),

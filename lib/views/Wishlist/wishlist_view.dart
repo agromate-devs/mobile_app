@@ -45,6 +45,7 @@ class _WishListViewState extends State<WishListView> {
                 title: "Search for your favorite plants!",
                 subTitle: "Find the plants you love!",
                 searchBar: true,
+                searchHint: 'Search For Plants',
                 onSearchChanged: _wishListPageViewModel.onSearchChanged,
                 child: const SizedBox.shrink(),
               ),
