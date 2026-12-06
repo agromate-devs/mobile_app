@@ -1,3 +1,5 @@
+import 'package:agromate/models/user_permissions/user_permissions.dart';
+import 'package:agromate/widgets/permission_gate.dart';
 import 'package:agromate/widgets/agromate_button.dart';
 import 'package:agromate/widgets/plant_card.dart';
 import 'package:flutter/material.dart';
@@ -72,13 +74,20 @@ class SearchViewState extends State<SearchView> {
                       );
                     }
 
+                    // Read here: itemBuilder runs outside the Observer tracking
+                    final canDelete = GetIt.instance<UserPermissions>().can(
+                      Permission.plantDelete,
+                    );
+
                     return ListView.builder(
                       itemCount: _searchPageViewModel.plants.length,
                       itemBuilder: (context, index) {
                         final item = _searchPageViewModel.plants[index];
                         return Dismissible(
                           key: ValueKey(item.id),
-                          direction: DismissDirection.endToStart,
+                          direction: canDelete
+                              ? DismissDirection.endToStart
+                              : DismissDirection.none,
                           confirmDismiss: (direction) async {
                             var confirmed = false;
                             await showAlert(
@@ -120,12 +129,15 @@ class SearchViewState extends State<SearchView> {
                   },
                 ),
               ),
-              AgromateButton(
-                text: "Add a new plant to this section",
-                icon: Icons.add,
-                onPressed: () async {
-                  _searchPageViewModel.goToPlantEditor(context);
-                },
+              PermissionGate(
+                permission: Permission.plantCreate,
+                child: AgromateButton(
+                  text: "Add a new plant to this section",
+                  icon: Icons.add,
+                  onPressed: () async {
+                    _searchPageViewModel.goToPlantEditor(context);
+                  },
+                ),
               ),
               const SizedBox(height: 20),
             ],

@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../utils.dart';
-import '../MainUI/main_ui.dart';
 import '../PlantCareSettings/plant_care_settings_view.dart';
 import 'agrosmart_detail_model.dart';
 
@@ -26,19 +25,25 @@ class AgrosmartDetailViewModel {
 
   String get plantImage => _model.plant.image;
 
-  /// Goes back to the Home, rebuilding it if the alias changed so the new
-  /// alias is shown, otherwise simply pops the page
+  /// Goes back to the Home. The result is true if the agrosmarts list changed
+  /// (here the alias), so the Home reloads it only when needed
   void goBack(BuildContext context) {
-    if (aliasChanged) {
-      // Don't use const since we need homepage to get rebuild
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => MainUI()));
-    } else {
-      Navigator.of(context).pop();
-    }
+    Navigator.of(context).pop(aliasChanged);
   }
 
-  Future<List<AgrosmartMetric>> loadMetricsHistory() async {
-    final data = await _repository.getAgrosmartMetrics(_model.macAddress);
+  Future<List<AgrosmartMetric>> loadMetricsHistory(BuildContext context) async {
+    final List<dynamic>? data;
+    try {
+      data = await _repository.getAgrosmartMetrics(_model.macAddress);
+    } on AgrosmartNotOwnedException {
+      // The Home reloads the list when this page is closed
+      _metricsCache.remove(_model.macAddress);
+      _agrosmartsCache.invalidate(agrosmartsCacheKey);
+      // The HTTP client already showed agrosmartNotOwnedMessage and returns only
+      // after it's closed, so this pops the page and not the alert
+      if (context.mounted) Navigator.of(context).pop(true);
+      return [];
+    }
 
     if (data == null) {
       return [];
@@ -158,7 +163,7 @@ class AgrosmartDetailViewModel {
       _metricsCache.remove(_model.macAddress);
       _agrosmartsCache.invalidate(
         agrosmartsCacheKey,
-      ); // Invalidate the cache to be sure that backend work fine(in case of error the agrosmart doesn't get removed but user can still see it)
+      ); // Invalidate the cache to be sure that backend works fine(in case of error the agrosmart doesn't get removed but user can still see it)
     }
 
     // Show confirmation dialog
@@ -179,11 +184,8 @@ class AgrosmartDetailViewModel {
             context,
             title: "Agrosmart deletion",
             message: "Agrosmart deleted successfully!",
-            onProceed: () {
-              Navigator.of(
-                context,
-              ).push(MaterialPageRoute(builder: (_) => MainUI()));
-            },
+            // The agrosmarts list changed: the Home reloads it
+            onProceed: () => Navigator.of(context).pop(true),
           );
         } else {
           await showAlert(

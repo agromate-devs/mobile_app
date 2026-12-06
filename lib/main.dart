@@ -16,6 +16,7 @@ import 'package:get_it/get_it.dart';
 import 'firebase_options.dart';
 import 'utils/login_utils.dart';
 import 'models/profile_image/profile_image.dart';
+import 'models/user_permissions/user_permissions.dart';
 import 'views/Wishlist/wishlist_model.dart';
 
 void main() async {
@@ -28,6 +29,7 @@ void main() async {
     WishlistChangeNotifier(),
   );
   GetIt.instance.registerSingleton<ProfileImage>(ProfileImage());
+  GetIt.instance.registerSingleton<UserPermissions>(UserPermissions());
   registerAppCaches();
 
   SystemChrome.setPreferredOrientations([

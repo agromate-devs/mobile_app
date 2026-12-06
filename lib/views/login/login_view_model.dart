@@ -98,6 +98,9 @@ class LoginViewModel {
       );
     }
 
+    // Awaited so the first page already shows only what the user can do
+    await fetchUserPermissions();
+
     if (!context.mounted) return;
     Navigator.of(
       context,

@@ -1,8 +1,11 @@
+import 'package:agromate/models/user_permissions/user_permissions.dart';
 import 'package:agromate/views/Webcams/webcam_view_model.dart';
+import 'package:agromate/widgets/permission_gate.dart';
 import 'package:agromate/views/Webcams/widgets/webcam_list_tile.dart';
 import 'package:agromate/widgets/agromate_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:get_it/get_it.dart';
 
 class WebcamView extends StatelessWidget {
   final WebcamViewModel _viewModel = WebcamViewModel();
@@ -18,11 +21,14 @@ class WebcamView extends StatelessWidget {
             title: "Watch Your Plants",
             subTitle: "Keep an eye on your plants",
             searchBar: false,
-            child: IconButton(
-              icon: const Icon(Icons.add, color: Colors.white, size: 30),
-              onPressed: () {
-                _viewModel.addWebcam(context);
-              },
+            child: PermissionGate(
+              permission: Permission.webcamCreate,
+              child: IconButton(
+                icon: const Icon(Icons.add, color: Colors.white, size: 30),
+                onPressed: () {
+                  _viewModel.addWebcam(context);
+                },
+              ),
             ),
           ),
           const SizedBox(height: 10),
@@ -69,6 +75,11 @@ class WebcamView extends StatelessWidget {
                     );
                   }
 
+                  // Read here: itemBuilder runs outside the Observer tracking
+                  final canDelete = GetIt.instance<UserPermissions>().can(
+                    Permission.webcamDelete,
+                  );
+
                   return RefreshIndicator(
                     onRefresh: () => _viewModel.getWebcams(context),
                     child: ListView.builder(
@@ -77,7 +88,9 @@ class WebcamView extends StatelessWidget {
                         final webcam = webcams[index];
                         return Dismissible(
                           key: ValueKey(webcam.id),
-                          direction: DismissDirection.endToStart,
+                          direction: canDelete
+                              ? DismissDirection.endToStart
+                              : DismissDirection.none,
                           background: Container(
                             color: Colors.red,
                             alignment: Alignment.centerRight,

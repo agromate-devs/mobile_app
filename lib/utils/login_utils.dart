@@ -64,6 +64,8 @@ Future<bool> checkLogin(
 
       // Not awaited: the pages show a placeholder until it's downloaded
       fetchProfileImage();
+      // Awaited so the pages already show only what the user can do
+      await fetchUserPermissions();
       return true;
     } else {
       if (!context.mounted) return false;
@@ -175,6 +177,7 @@ Future<void> logoutFromAccount(
     GetIt.instance.unregister<String>(instanceName: "jwtToken");
   }
   GetIt.instance.unregister<ProfileImage>();
+  clearUserPermissions();
 
   resetAppCaches();
 

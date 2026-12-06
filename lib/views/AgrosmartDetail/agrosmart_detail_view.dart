@@ -29,9 +29,10 @@ class AgrosmartDetailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: !_viewModel.aliasChanged,
+      // The system back goes through goBack too, so the Home gets the result
+      canPop: false,
       onPopInvokedWithResult: (bool didPop, Object? result) {
-        if (_viewModel.aliasChanged) {
+        if (!didPop) {
           _viewModel.goBack(context);
         }
       },
@@ -58,7 +59,7 @@ class AgrosmartDetailView extends StatelessWidget {
                     LatestDetection(detection: latestDetection),
                     const SizedBox(height: verticalSpacing),
                     MetricCharts(
-                      metricsHistory: _viewModel.loadMetricsHistory(),
+                      metricsHistory: _viewModel.loadMetricsHistory(context),
                     ),
                     const SizedBox(height: verticalSpacing),
                     ActionButtons(

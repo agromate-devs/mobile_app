@@ -1,10 +1,13 @@
+import 'dart:async';
+
 import 'package:agromate/models/app_caches.dart';
 import 'package:agromate/models/owned_agrosmart.dart';
+import 'package:agromate/models/profile_image/profile_image.dart';
 import 'package:agromate/views/AgrosmartDetail/agrosmart_detail_repository.dart';
 import 'package:agromate/views/Home/home_model.dart';
-import 'package:agromate/models/profile_image/profile_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:synchronized/synchronized.dart';
 
 import '../../utils.dart';
 import '../AgrosmartDetail/agrosmart_detail_view.dart';
@@ -69,8 +72,28 @@ class HomeViewModel {
 
   final _metricsCache = GetIt.instance<AgrosmartMetricsCache>();
 
-  Future<dynamic> getMetricsForAgrosmart(String macAddress) {
-    return _trackLoading(() => _metricsCache.get(macAddress));
+  // Held while the list is reloaded because an agrosmart isn't owned anymore
+  final _reloadingNotOwned = Lock();
+
+  Future<dynamic> getMetricsForAgrosmart(String macAddress) async {
+    try {
+      return await _trackLoading(() => _metricsCache.get(macAddress));
+    } on AgrosmartNotOwnedException {
+      // The list is out of date: reload it so the agrosmart disappears.
+      // Only on 403: for other errors the list would be reloaded at every
+      // rebuild, since failed metrics aren't cached
+      _metricsCache.remove(macAddress);
+      unawaited(_reloadAgrosmartsNotOwned());
+      return null;
+    }
+  }
+
+  // Several agrosmarts can fail together: a single reload is enough
+  Future<void> _reloadAgrosmartsNotOwned() async {
+    if (_reloadingNotOwned.locked) return;
+    await _reloadingNotOwned.synchronized(
+      () => getAgrosmarts(forceRefresh: true),
+    );
   }
 
   // The list reads the metrics only when it's built, so it has to be rebuilt to
@@ -131,7 +154,9 @@ class HomeViewModel {
     required BuildContext context,
     Map<String, dynamic>? latestDetection,
   }) async {
-    await Navigator.of(context).push(
+    // True if the agrosmarts list changed (alias changed, agrosmart deleted or
+    // not associated with the user anymore)
+    final listChanged = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         builder: (context) => AgrosmartDetailView(
           agrosmart: agrosmart,
@@ -139,6 +164,11 @@ class HomeViewModel {
         ),
       ),
     );
+    if (listChanged == true) {
+      // The detail page invalidated the cache, so it's downloaded again
+      await getAgrosmarts();
+    }
+    // Always: metrics may have expired while the detail page was open
     reloadMetrics();
   }
 }

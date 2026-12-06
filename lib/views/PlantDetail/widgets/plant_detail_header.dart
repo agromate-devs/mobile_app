@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+import 'package:agromate/models/user_permissions/user_permissions.dart';
+import 'package:agromate/widgets/permission_gate.dart';
 import 'package:flutter/material.dart';
 
 class PlantDetailHeader extends StatelessWidget {
@@ -44,11 +46,14 @@ class PlantDetailHeader extends StatelessWidget {
         Positioned(
           bottom: 10,
           right: 10,
-          child: FloatingActionButton(
-            heroTag: 'wishlist_fab',
-            onPressed: onWishlistTap,
-            backgroundColor: const Color(0xFFE74C3C),
-            child: const Icon(Icons.favorite, color: Colors.white),
+          child: PermissionGate(
+            permission: Permission.wishlistCreate,
+            child: FloatingActionButton(
+              heroTag: 'wishlist_fab',
+              onPressed: onWishlistTap,
+              backgroundColor: const Color(0xFFE74C3C),
+              child: const Icon(Icons.favorite, color: Colors.white),
+            ),
           ),
         ),
       ],
