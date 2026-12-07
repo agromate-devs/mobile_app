@@ -50,12 +50,6 @@ class UserDetailView extends StatelessWidget {
                         _permissionSwitch(context, user, permission),
                     ],
                   ),
-                const Text(
-                  "Permissions from a role can only be removed by changing "
-                  "the roles. The switches grant or revoke the permissions "
-                  "given directly to the user.",
-                  style: TextStyle(color: Colors.black54),
-                ),
               ],
             );
           },
