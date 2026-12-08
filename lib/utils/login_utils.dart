@@ -7,6 +7,7 @@ import 'dart:math';
 import 'package:agromate/models/app_caches.dart';
 import 'package:agromate/utils.dart';
 import 'package:agromate/models/profile_image/profile_image.dart';
+import 'package:agromate/views/Profile/profile_repository.dart';
 import 'package:agromate/views/login/login_view.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
@@ -203,5 +204,30 @@ Future<void> logoutFromAccount(
   Navigator.of(context).pushAndRemoveUntil(
     MaterialPageRoute(builder: (context) => LoginView()),
     (route) => false,
+  );
+}
+
+// Logout requested by the user: invalidates the session on the server,
+// then clears local data and returns to the login page
+Future<void> logoutUser(BuildContext context) async {
+  // Remove FID in case this app is going to be used by another user
+  if (await deleteFcmInstallation(sendRequest: true)) {
+    if (await ProfileRepository().logout()) {
+      if (!context.mounted) return;
+      await logoutFromAccount(
+        context,
+        GetIt.instance<FlutterSecureStorage>(),
+        deleteFCM: false,
+      );
+      return;
+    }
+  }
+
+  // If the code arrive here, there was a problem in the requests
+  if (!context.mounted) return;
+  await showAlert(
+    context,
+    title: "Error",
+    message: "Failed to log out. Please try again.",
   );
 }

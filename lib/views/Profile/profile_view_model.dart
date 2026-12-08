@@ -32,23 +32,7 @@ class ProfileViewModel {
   }
 
   Future<void> logout(BuildContext context) async {
-    // Remove FID in case this app is going to be used by another user
-    if (await deleteFcmInstallation(sendRequest: true)) {
-      if (await profileBaseRepository.logout()) {
-        if (!context.mounted) return;
-        await logoutFromAccount(context, secureStorage, deleteFCM: false);
-        return;
-      }
-    }
-
-    // If the code arrive here, there was a problem in the requests
-    if (!context.mounted) return;
-    await showAlert(
-      context,
-      title: "Error",
-      message: "Failed to log out. Please try again.",
-    );
-    return;
+    logoutUser(context);
   }
 
   String get username => profilePageModel.username;
@@ -149,7 +133,7 @@ class ProfileViewModel {
         title: "Username changed",
         message: "Your username has been changed. Please log in again.",
         onProceed: () async {
-          await logout(context);
+          await logoutUser(context);
         },
       );
       return;

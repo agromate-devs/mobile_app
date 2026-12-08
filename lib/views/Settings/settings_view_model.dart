@@ -67,14 +67,25 @@ class SettingsViewModel {
         ),
       ),
       canProceed: () => formKey.currentState?.validate() ?? false,
-      onProceed: () {
+      onProceed: () async {
         if ((settingsPageModel.username != settingsPageModel.usernameConfirm) ||
             !isValidString(settingsPageModel.username)) {
           return;
         }
-        settingsBaseRepository.updateProfileUsername(
+        if (await settingsBaseRepository.updateProfileUsername(
           settingsPageModel.username,
-        );
+        )) {
+          if (!context.mounted) return;
+          showAlert(
+            context,
+            title: "Username change",
+            message:
+                "The username has been changed successfully! Please login again.",
+            onProceed: () async {
+              await logoutUser(context);
+            },
+          );
+        }
       },
     );
 
