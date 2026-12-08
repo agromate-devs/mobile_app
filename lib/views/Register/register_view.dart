@@ -1,5 +1,6 @@
 import 'package:agromate/utils.dart';
 import 'package:agromate/views/Register/register_view_model.dart';
+import 'package:agromate/widgets/password_form_field.dart';
 import 'package:flutter/material.dart';
 
 class RegisterView extends StatelessWidget {
@@ -57,24 +58,16 @@ class RegisterView extends StatelessWidget {
                 },
               ),
               const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(
-                  labelText: 'Password',
-                  border: OutlineInputBorder(),
-                ),
-                obscureText: true,
+              PasswordFormField(
+                labelText: 'Password',
                 onChanged: registerViewModel.setPassword,
                 validator: (value) {
                   return isValidPasswordValidator(value);
                 },
               ),
               const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(
-                  labelText: 'Confirm password',
-                  border: OutlineInputBorder(),
-                ),
-                obscureText: true,
+              PasswordFormField(
+                labelText: 'Confirm password',
                 validator: (value) {
                   if (value != registerViewModel.registerModel.password) {
                     return "Passwords do not match";

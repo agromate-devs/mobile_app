@@ -1,7 +1,7 @@
 import 'package:agromate/utils.dart' show isValidStringValidator;
 import 'package:agromate/views/login/login_view_model.dart';
+import 'package:agromate/widgets/password_form_field.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_mobx/flutter_mobx.dart';
 
 import '../ForgotPassword/forgot_password_view.dart';
 import '../Register/register_view.dart';
@@ -33,32 +33,12 @@ class LoginView extends StatelessWidget {
                 },
               ),
               const SizedBox(height: 16),
-              Observer(
-                builder: (_) => TextFormField(
-                  decoration: InputDecoration(
-                    labelText: 'Password',
-                    border: const OutlineInputBorder(),
-                    suffixIcon: !loginViewModel.hasPasswordInput
-                        ? null
-                        : IconButton(
-                            iconSize: 20,
-                            icon: Icon(
-                              loginViewModel.isPasswordVisible
-                                  ? Icons.visibility_off
-                                  : Icons.visibility,
-                            ),
-                            tooltip: loginViewModel.isPasswordVisible
-                                ? 'Hide password'
-                                : 'Show password',
-                            onPressed: loginViewModel.togglePasswordVisibility,
-                          ),
-                  ),
-                  obscureText: !loginViewModel.isPasswordVisible,
-                  onChanged: loginViewModel.setPassword,
-                  validator: (value) {
-                    return isValidStringValidator(value);
-                  },
-                ),
+              PasswordFormField(
+                labelText: 'Password',
+                onChanged: loginViewModel.setPassword,
+                validator: (value) {
+                  return isValidStringValidator(value);
+                },
               ),
               Align(
                 alignment: AlignmentGeometry.topLeft,

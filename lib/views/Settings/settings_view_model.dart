@@ -1,4 +1,5 @@
 import 'package:agromate/utils.dart';
+import 'package:agromate/widgets/password_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
@@ -95,12 +96,8 @@ class SettingsViewModel {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextFormField(
-              decoration: const InputDecoration(
-                labelText: 'New password',
-                border: OutlineInputBorder(),
-              ),
-              keyboardType: TextInputType.name,
+            PasswordFormField(
+              labelText: 'New password',
               onChanged: (value) {
                 settingsPageModel.password = value;
               },
@@ -113,12 +110,8 @@ class SettingsViewModel {
               },
             ),
             const SizedBox(height: 12),
-            TextFormField(
-              decoration: const InputDecoration(
-                labelText: 'New password confirmation',
-                border: OutlineInputBorder(),
-              ),
-              keyboardType: TextInputType.name,
+            PasswordFormField(
+              labelText: 'New password confirmation',
               onChanged: (value) {
                 settingsPageModel.passwordConfirm = value;
               },

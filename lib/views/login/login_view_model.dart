@@ -114,12 +114,4 @@ class LoginViewModel {
   void setPassword(String value) {
     loginModel.setPassword(value);
   }
-
-  bool get isPasswordVisible => loginModel.isPasswordVisible;
-
-  bool get hasPasswordInput => loginModel.hasPasswordInput;
-
-  void togglePasswordVisibility() {
-    loginModel.togglePasswordVisibility();
-  }
 }

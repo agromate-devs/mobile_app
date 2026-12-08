@@ -1,6 +1,7 @@
 import 'package:agromate/models/Plant.dart';
 import 'package:agromate/utils.dart';
 import 'package:agromate/views/PlantCareSettings/plant_care_settings_view.dart';
+import 'package:agromate/widgets/password_form_field.dart';
 import 'package:esp_smartconfig/esp_smartconfig.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -90,12 +91,8 @@ class PairingViewModel {
                 Form(
                   key: formKey,
                   autovalidateMode: AutovalidateMode.onUnfocus,
-                  child: TextFormField(
-                    decoration: const InputDecoration(
-                      labelText: 'Password',
-                      border: OutlineInputBorder(),
-                    ),
-                    obscureText: true,
+                  child: PasswordFormField(
+                    labelText: 'Password',
                     onChanged: pairingModel.setPassword,
                     validator: (value) {
                       var result = isValidStringValidator(value);
