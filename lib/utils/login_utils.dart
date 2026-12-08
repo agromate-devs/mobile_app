@@ -177,7 +177,11 @@ Future<void> logoutFromAccount(
   if (GetIt.instance.isRegistered<String>(instanceName: "jwtToken")) {
     GetIt.instance.unregister<String>(instanceName: "jwtToken");
   }
-  GetIt.instance.unregister<ProfileImage>();
+
+  // Don't remove ProfileImage singleton to avoid errors
+  // in case app doesn't get restarted by the user after logout
+  // (ProfileImage registered at app startup only)
+  GetIt.instance<ProfileImage>().setImage("");
   clearUserPermissions();
 
   resetAppCaches();
