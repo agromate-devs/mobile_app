@@ -83,7 +83,7 @@ class ProfileView extends StatelessWidget {
                     ),
                     TextButton(
                       onPressed: profilePageViewModel.openChangeLog,
-                      child: const Text("Version 0.0.1"),
+                      child: const Text("Version 0.0.2"),
                     ),
                     LogOutButton(
                       onLogout: () async {
