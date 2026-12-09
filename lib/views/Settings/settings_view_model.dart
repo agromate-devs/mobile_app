@@ -92,6 +92,74 @@ class SettingsViewModel {
     controller.dispose();
   }
 
+  Future<void> changeEmail(BuildContext context) async {
+    final formKey = GlobalKey<FormState>();
+
+    await showCustomAlert(
+      context,
+      title: 'Change email',
+      confirmText: 'Confirm',
+      cancelText: 'Cancel',
+      content: Form(
+        key: formKey,
+        autovalidateMode: AutovalidateMode.onUnfocus,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              decoration: const InputDecoration(
+                labelText: 'New email',
+                border: OutlineInputBorder(),
+              ),
+              keyboardType: TextInputType.emailAddress,
+              onChanged: (value) {
+                settingsPageModel.email = value.trim();
+              },
+              validator: isValidEmailValidator,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              decoration: const InputDecoration(
+                labelText: 'New email confirmation',
+                border: OutlineInputBorder(),
+              ),
+              keyboardType: TextInputType.emailAddress,
+              onChanged: (value) {
+                settingsPageModel.emailConfirm = value.trim();
+              },
+              validator: (value) {
+                final result = isValidEmailValidator(value);
+                if (result != null) {
+                  return result;
+                }
+                if (settingsPageModel.email != settingsPageModel.emailConfirm) {
+                  return "Email confirmation does not match";
+                }
+                return null;
+              },
+            ),
+          ],
+        ),
+      ),
+      canProceed: () => formKey.currentState?.validate() ?? false,
+      onProceed: () async {
+        if ((settingsPageModel.email != settingsPageModel.emailConfirm) ||
+            !isValidEmail(settingsPageModel.email)) {
+          return;
+        }
+        final error = await settingsBaseRepository.updateProfileEmail(
+          settingsPageModel.email,
+        );
+        if (!context.mounted) return;
+        showAlert(
+          context,
+          title: error == null ? "Email change" : "Error",
+          message: error ?? "The email has been changed successfully!",
+        );
+      },
+    );
+  }
+
   Future<void> changePassword(BuildContext context) async {
     final controller = TextEditingController();
     final formKey = GlobalKey<FormState>();

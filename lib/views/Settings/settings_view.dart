@@ -29,6 +29,14 @@ class SettingsView extends StatelessWidget {
                 ),
                 const Divider(),
                 ListTile(
+                  leading: const Icon(Icons.email_outlined),
+                  title: const Text("Change email"),
+                  onTap: () {
+                    viewModel.changeEmail(context);
+                  },
+                ),
+                const Divider(),
+                ListTile(
                   leading: const Icon(Icons.key_outlined),
                   title: const Text("Change password"),
                   onTap: () {
