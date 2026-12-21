@@ -2,9 +2,7 @@ import 'package:agromate/utils.dart' show isValidStringValidator;
 import 'package:agromate/views/login/login_view_model.dart';
 import 'package:agromate/widgets/password_form_field.dart';
 import 'package:flutter/material.dart';
-
-import '../ForgotPassword/forgot_password_view.dart';
-import '../Register/register_view.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 
 class LoginView extends StatelessWidget {
   final LoginViewModel loginViewModel = LoginViewModel();
@@ -47,31 +45,29 @@ class LoginView extends StatelessWidget {
                     "Forgot password?",
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  onPressed: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) => ForgotPasswordView(
-                          initialEmail: loginViewModel.username,
-                        ),
-                      ),
-                    );
-                  },
+                  onPressed: () => loginViewModel.openForgotPassword(context),
                 ),
               ),
               const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: () async {
-                  await loginViewModel.login(context);
+              Observer(
+                builder: (context) {
+                  final cooldown = loginViewModel.loginModel.cooldownSeconds;
+                  return ElevatedButton(
+                    // Disabled while the server asks to wait (Retry-After)
+                    onPressed: cooldown > 0
+                        ? null
+                        : () async {
+                            await loginViewModel.login(context);
+                          },
+                    child: Text(
+                      cooldown > 0 ? 'Retry in ${cooldown}s' : 'Login',
+                    ),
+                  );
                 },
-                child: const Text('Login'),
               ),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (context) => RegisterView()),
-                  );
-                },
+                onPressed: () => loginViewModel.openRegister(context),
                 child: const Text('Register'),
               ),
             ],
