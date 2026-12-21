@@ -5,20 +5,25 @@ import 'package:flutter/material.dart';
 class WebcamListTile extends StatelessWidget {
   final Webcam webcam;
 
-  const WebcamListTile({super.key, required this.webcam});
+  // False without the permission to watch the stream: the tile isn't tappable
+  final bool canOpen;
+
+  const WebcamListTile({super.key, required this.webcam, this.canOpen = true});
 
   static const containerSize = 40.0;
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap: () {
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (context) => WebcamViewerView(webcamID: webcam.id),
-          ),
-        );
-      },
+      onTap: canOpen
+          ? () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => WebcamViewerView(webcamID: webcam.id),
+                ),
+              );
+            }
+          : null,
       child: Container(
         padding: const EdgeInsets.all(16),
         child: Row(
@@ -49,7 +54,8 @@ class WebcamListTile extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
-            const Icon(Icons.remove_red_eye, color: Colors.grey, size: 24.0),
+            if (canOpen)
+              const Icon(Icons.remove_red_eye, color: Colors.grey, size: 24.0),
           ],
         ),
       ),

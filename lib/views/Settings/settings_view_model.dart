@@ -1,4 +1,5 @@
 import 'package:agromate/utils.dart';
+import 'package:agromate/widgets/password_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
@@ -66,18 +67,97 @@ class SettingsViewModel {
         ),
       ),
       canProceed: () => formKey.currentState?.validate() ?? false,
-      onProceed: () {
+      onProceed: () async {
         if ((settingsPageModel.username != settingsPageModel.usernameConfirm) ||
             !isValidString(settingsPageModel.username)) {
           return;
         }
-        settingsBaseRepository.updateProfileUsername(
+        if (await settingsBaseRepository.updateProfileUsername(
           settingsPageModel.username,
-        );
+        )) {
+          if (!context.mounted) return;
+          showAlert(
+            context,
+            title: "Username change",
+            message:
+                "The username has been changed successfully! Please login again.",
+            onProceed: () async {
+              await logoutUser(context);
+            },
+          );
+        }
       },
     );
 
     controller.dispose();
+  }
+
+  Future<void> changeEmail(BuildContext context) async {
+    final formKey = GlobalKey<FormState>();
+
+    await showCustomAlert(
+      context,
+      title: 'Change email',
+      confirmText: 'Confirm',
+      cancelText: 'Cancel',
+      content: Form(
+        key: formKey,
+        autovalidateMode: AutovalidateMode.onUnfocus,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              decoration: const InputDecoration(
+                labelText: 'New email',
+                border: OutlineInputBorder(),
+              ),
+              keyboardType: TextInputType.emailAddress,
+              onChanged: (value) {
+                settingsPageModel.email = value.trim();
+              },
+              validator: isValidEmailValidator,
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              decoration: const InputDecoration(
+                labelText: 'New email confirmation',
+                border: OutlineInputBorder(),
+              ),
+              keyboardType: TextInputType.emailAddress,
+              onChanged: (value) {
+                settingsPageModel.emailConfirm = value.trim();
+              },
+              validator: (value) {
+                final result = isValidEmailValidator(value);
+                if (result != null) {
+                  return result;
+                }
+                if (settingsPageModel.email != settingsPageModel.emailConfirm) {
+                  return "Email confirmation does not match";
+                }
+                return null;
+              },
+            ),
+          ],
+        ),
+      ),
+      canProceed: () => formKey.currentState?.validate() ?? false,
+      onProceed: () async {
+        if ((settingsPageModel.email != settingsPageModel.emailConfirm) ||
+            !isValidEmail(settingsPageModel.email)) {
+          return;
+        }
+        final error = await settingsBaseRepository.updateProfileEmail(
+          settingsPageModel.email,
+        );
+        if (!context.mounted) return;
+        showAlert(
+          context,
+          title: error == null ? "Email change" : "Error",
+          message: error ?? "The email has been changed successfully!",
+        );
+      },
+    );
   }
 
   Future<void> changePassword(BuildContext context) async {
@@ -95,12 +175,8 @@ class SettingsViewModel {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextFormField(
-              decoration: const InputDecoration(
-                labelText: 'New password',
-                border: OutlineInputBorder(),
-              ),
-              keyboardType: TextInputType.name,
+            PasswordFormField(
+              labelText: 'New password',
               onChanged: (value) {
                 settingsPageModel.password = value;
               },
@@ -113,12 +189,8 @@ class SettingsViewModel {
               },
             ),
             const SizedBox(height: 12),
-            TextFormField(
-              decoration: const InputDecoration(
-                labelText: 'New password confirmation',
-                border: OutlineInputBorder(),
-              ),
-              keyboardType: TextInputType.name,
+            PasswordFormField(
+              labelText: 'New password confirmation',
               onChanged: (value) {
                 settingsPageModel.passwordConfirm = value;
               },

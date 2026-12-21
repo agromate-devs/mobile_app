@@ -9,6 +9,7 @@ export 'utils/firebase/fcm_installation_utils.dart';
 export 'utils/login_utils.dart';
 export 'utils/plant_image_repository.dart';
 export 'models/profile_image/profile_image_utils.dart';
+export 'models/user_permissions/user_permissions_utils.dart';
 export 'utils/time_utils.dart';
 export 'utils/validation_utils.dart';
 

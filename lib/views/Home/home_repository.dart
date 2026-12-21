@@ -5,9 +5,17 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import '../../models/owned_agrosmart.dart';
 import '../../utils.dart';
+import '../../utils/authenticated_http_client.dart';
 import '../../utils/base_repository.dart';
 
 class HomeRepository extends BaseRepository {
+  // Its requests are about the agrosmarts of the user: a 403 means that one of
+  // them isn't associated with the user anymore
+  @override
+  final httpClient = AuthenticatedHttpClient(
+    forbiddenMessage: agrosmartNotOwnedMessage,
+  );
+
   Future<List<OwnedAgrosmart>?> getAgrosmarts() async {
     final apiUrl = dotenv.env['API_URL'];
 
@@ -59,6 +67,10 @@ class HomeRepository extends BaseRepository {
         headers: {"Authorization": "Bearer $sessionToken"},
       );
 
+      if (response.statusCode == 403) {
+        throw AgrosmartNotOwnedException(agrosmarId);
+      }
+
       if (response.statusCode != 200) {
         debugPrint(
           "Error fetching metrics: ${response.statusCode} - ${response.body}",
@@ -67,6 +79,8 @@ class HomeRepository extends BaseRepository {
       }
 
       return jsonDecode(response.body)["data"];
+    } on AgrosmartNotOwnedException {
+      rethrow;
     } catch (e) {
       debugPrint('getAgrosmarMetrics failed: $e');
       return null;

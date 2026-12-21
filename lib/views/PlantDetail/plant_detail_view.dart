@@ -1,4 +1,6 @@
+import 'package:agromate/models/user_permissions/user_permissions.dart';
 import 'package:agromate/utils/plant_image_repository.dart';
+import 'package:agromate/widgets/permission_gate.dart';
 import 'package:flutter/material.dart';
 
 import '../../models/Plant.dart';
@@ -103,12 +105,15 @@ class PlantDetail extends StatelessWidget {
               ),
             ),
           ),
-          floatingActionButton: FloatingActionButton(
-            heroTag: 'edit_fab',
-            onPressed: () {
-              viewModel.goToPlantEditor(context);
-            },
-            child: const Icon(Icons.edit),
+          floatingActionButton: PermissionGate(
+            permission: Permission.plantUpdate,
+            child: FloatingActionButton(
+              heroTag: 'edit_fab',
+              onPressed: () {
+                viewModel.goToPlantEditor(context);
+              },
+              child: const Icon(Icons.edit),
+            ),
           ),
         );
       },

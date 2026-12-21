@@ -98,6 +98,9 @@ class LoginViewModel {
       );
     }
 
+    // Awaited so the first page already shows only what the user can do
+    await fetchUserPermissions();
+
     if (!context.mounted) return;
     Navigator.of(
       context,
@@ -110,13 +113,5 @@ class LoginViewModel {
 
   void setPassword(String value) {
     loginModel.setPassword(value);
-  }
-
-  bool get isPasswordVisible => loginModel.isPasswordVisible;
-
-  bool get hasPasswordInput => loginModel.hasPasswordInput;
-
-  void togglePasswordVisibility() {
-    loginModel.togglePasswordVisibility();
   }
 }

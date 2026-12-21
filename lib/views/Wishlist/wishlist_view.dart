@@ -1,3 +1,4 @@
+import 'package:agromate/models/user_permissions/user_permissions.dart';
 import 'package:agromate/widgets/plant_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_mobx/flutter_mobx.dart';
@@ -44,12 +45,15 @@ class _WishListViewState extends State<WishListView> {
                 title: "Search for your favorite plants!",
                 subTitle: "Find the plants you love!",
                 searchBar: true,
+                searchHint: 'Search For Plants',
                 onSearchChanged: _wishListPageViewModel.onSearchChanged,
                 child: const SizedBox.shrink(),
               ),
               Observer(
                 builder: (_) {
                   final plants = _wishListPageViewModel.plants;
+                  // Read here: itemBuilder runs outside the Observer tracking
+                  final canDelete = hasPermission(Permission.wishlistDelete);
 
                   return Expanded(
                     child: RefreshIndicator(
@@ -69,7 +73,9 @@ class _WishListViewState extends State<WishListView> {
                                 final item = plants[index];
                                 return Dismissible(
                                   key: ValueKey(item.id),
-                                  direction: DismissDirection.endToStart,
+                                  direction: canDelete
+                                      ? DismissDirection.endToStart
+                                      : DismissDirection.none,
                                   background: Container(
                                     color: Colors.red,
                                     alignment: Alignment.centerRight,

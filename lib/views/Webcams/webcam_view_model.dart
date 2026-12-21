@@ -2,6 +2,7 @@ import 'package:agromate/models/webcam.dart';
 import 'package:agromate/utils.dart';
 import 'package:agromate/views/Webcams/webcam_model.dart';
 import 'package:agromate/views/Webcams/webcam_repository.dart';
+import 'package:agromate/widgets/password_form_field.dart';
 import 'package:flutter/material.dart';
 
 class WebcamViewModel {
@@ -92,16 +93,10 @@ class WebcamViewModel {
               },
             ),
             const SizedBox(height: 16),
-            TextFormField(
+            PasswordFormField(
               controller: passwordController,
-              obscureText: true,
-              autocorrect: false,
-              enableSuggestions: false,
-              decoration: const InputDecoration(
-                labelText: "Webcam password",
-                hintText: "Enter webcam password",
-                border: OutlineInputBorder(),
-              ),
+              labelText: "Webcam password",
+              hintText: "Enter webcam password",
               validator: (value) {
                 if (!isValidString(value)) {
                   return "Please enter the webcam password";

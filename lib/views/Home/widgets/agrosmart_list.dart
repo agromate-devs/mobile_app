@@ -1,7 +1,9 @@
 import 'package:agromate/models/owned_agrosmart.dart';
+import 'package:agromate/models/user_permissions/user_permissions.dart';
 import 'package:agromate/widgets/plant_card.dart';
 import 'package:agromate/widgets/plant_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_mobx/flutter_mobx.dart';
 
 import '../../../utils.dart';
 
@@ -235,41 +237,46 @@ class AgrosmartList extends StatelessWidget {
                 }
               }
 
-              return Dismissible(
-                key: ValueKey(agrosmart.macAddress),
-                direction: DismissDirection.endToStart,
-                confirmDismiss: (direction) async {
-                  var confirmed = false;
-                  final name =
-                      agrosmart.alias ??
-                      ("${agrosmart.macAddress.substring(8, 12)}-${agrosmart.plant.name}");
-                  await showAlert(
-                    context,
-                    title: 'Agrosmart deletion',
-                    message: 'Are you sure you want to delete ${name}?',
-                    confirmText: 'Yes',
-                    cancelText: 'No',
-                    onProceed: () => confirmed = true,
-                    onCancel: () {},
-                  );
-                  return confirmed;
-                },
-                background: Container(
-                  color: Colors.red,
-                  alignment: Alignment.centerRight,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: const Icon(Icons.delete, color: Colors.white),
-                ),
-                onDismissed: (_) async {
-                  await onDeleteAgrosmart(agrosmart, context);
-                },
-                child: InkWell(
-                  onTap: () async {
-                    await onAgrosmartTap(agrosmart, context, latestDetection);
+              // Observer: the item builders aren't tracked by any other one
+              return Observer(
+                builder: (_) => Dismissible(
+                  key: ValueKey(agrosmart.macAddress),
+                  direction: hasPermission(Permission.agrosmartDelete)
+                      ? DismissDirection.endToStart
+                      : DismissDirection.none,
+                  confirmDismiss: (direction) async {
+                    var confirmed = false;
+                    final name =
+                        agrosmart.alias ??
+                        ("${agrosmart.macAddress.substring(8, 12)}-${agrosmart.plant.name}");
+                    await showAlert(
+                      context,
+                      title: 'Agrosmart deletion',
+                      message: 'Are you sure you want to delete ${name}?',
+                      confirmText: 'Yes',
+                      cancelText: 'No',
+                      onProceed: () => confirmed = true,
+                      onCancel: () {},
+                    );
+                    return confirmed;
                   },
-                  child: _AgrosmartMetricsCard(
-                    metrics: latestDetection,
-                    agrosmart: agrosmart,
+                  background: Container(
+                    color: Colors.red,
+                    alignment: Alignment.centerRight,
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: const Icon(Icons.delete, color: Colors.white),
+                  ),
+                  onDismissed: (_) async {
+                    await onDeleteAgrosmart(agrosmart, context);
+                  },
+                  child: InkWell(
+                    onTap: () async {
+                      await onAgrosmartTap(agrosmart, context, latestDetection);
+                    },
+                    child: _AgrosmartMetricsCard(
+                      metrics: latestDetection,
+                      agrosmart: agrosmart,
+                    ),
                   ),
                 ),
               );
